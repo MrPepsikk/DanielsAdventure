@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Random;
 
 public class Main {
+    // ahoj :3
     public static void main(String[] args) {
         List<String> facts = new ArrayList<>();
         facts.add("Chobotnice mají tři srdce.");
