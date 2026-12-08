@@ -15,6 +15,26 @@ public class Souboj {
    //musim nejak vypisovat status toho co se stalo. Treba udelat promenou status String? A tam budou funkce zapisovat?
 
 
+    boolean jeSoubojUkoncen()
+    {
+        if (hrac.getZdravi() <= 0)
+        {
+            return true;
+        }
+
+        for (NPC enemy : nepratele)
+        {
+            if(enemy.getZdravi() > 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+
+    }
+
+
     void uderit(int cil)
     {
 
@@ -50,7 +70,7 @@ public class Souboj {
     void vrhnout(int cil)
     {
 
-        if(hrac.pocetPredmetu(Predmet.KUKRI) > 0 && actionPoints > 0 && cil >= 0 && cil < nepratele.size() )
+        if(hrac.pocetPredmetu(Predmet.VRHACI_NUZ) > 0 && actionPoints > 0 && cil >= 0 && cil < nepratele.size() )
         {
                 NPC typek = nepratele.get(cil);
                 if(typek.getVzdalenost() <= 15)
@@ -66,7 +86,7 @@ public class Souboj {
 
 
             }
-            hrac.odeberPredmet(Predmet.KUKRI,1);
+            hrac.odeberPredmet(Predmet.VRHACI_NUZ,1);
         }
 
     }
@@ -142,13 +162,12 @@ public class Souboj {
         if (actionPoints > 0) {
             actionPoints--;
             if (Math.random() >= 0.5) {
-                for (NPC enemy : nepratele) {
-                    if (enemy.getZdravi() > 0) {
-                        enemy.udelejTah(hrac);
-                    }
+                if (actionPoints <= 0) {
+                    ukonciTah();
+                }
                 }
             }
-        }
+
     }
 
 

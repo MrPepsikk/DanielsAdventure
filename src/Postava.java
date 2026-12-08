@@ -44,6 +44,7 @@ public abstract class Postava {
         return this.zdravi;
     }
 
-
-
+    public int getMaximalniZdravi() {
+        return maximalniZdravi;
+    }
 }

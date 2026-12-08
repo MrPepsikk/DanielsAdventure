@@ -6,10 +6,23 @@ public class Lokace {
     private Lokace dalsiLokace;
     private Lokace predchoziLokace;
 
+    public Lokace(String nazev, ArrayList<Sektor> sektory) {
+        this.nazev = nazev;
+        this.sektory = sektory;
+    }
+
+    public void setDalsiLokace(Lokace dalsiLokace) {
+        this.dalsiLokace = dalsiLokace;
+    }
+
+    public void setPredchoziLokace(Lokace predchoziLokace) {
+        this.predchoziLokace = predchoziLokace;
+    }
+
     int getPocetSektoru()
     {
         //placeholder
-        return 5;
+        return sektory.size();
     }
 
     Lokace getPredchoziLokace()
@@ -20,6 +33,11 @@ public class Lokace {
     Lokace getDalsiLokace()
     {
      return dalsiLokace;
+    }
+
+    @Override
+    public String toString() {
+        return nazev;
     }
 
     Sektor getSektor(int cisloSektoru)
