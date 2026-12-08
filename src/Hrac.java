@@ -2,6 +2,14 @@ import java.util.HashMap;
 
 public class Hrac extends Postava{
 
+
+    public Hrac(String jmeno, int zdravi, int maximalniZdravi, HashMap<Predmet, Integer> inventar, Lokace acctualLokace, int actualSector) {
+        super(jmeno, zdravi, maximalniZdravi);
+        this.inventar = inventar;
+        this.acctualLokace = acctualLokace;
+        this.actualSector = actualSector;
+    }
+
     //integer ne int
     private HashMap<Predmet,Integer> inventar;
     private Lokace acctualLokace;
@@ -9,34 +17,104 @@ public class Hrac extends Postava{
 
     void pridejPredmet( Predmet vec, int pocet)
     {
+        //pocet kladny overit
+        if(inventar.containsKey(vec))
+        {
+            inventar.put(vec, inventar.get(vec) + pocet);
+        }
+        else
+        {
+            inventar.put(vec,pocet);
+        }
+
 
     }
     void odeberPredmet(Predmet vec, int pocet)
     {
+        //pocet jen kladny!!!!
+        if(inventar.containsKey(vec))
+        {
+            if(inventar.get(vec) - pocet > 0)
+            {
+                inventar.put(vec, inventar.get(vec) - pocet);
+            }
+            else
+            {
+                inventar.put(vec, 0);
+            }
+
+        }
 
     }
 
     int pocetPredmetu(Predmet vec)
     {
-        //placeholder
-        return 0;
+        if(inventar.containsKey(vec))
+        {
+            return inventar.get(vec);
+
+        }
+        else
+        {
+            return 0;
+        }
     }
 
-    //prozatim, mozna predelat na vraceni stringu idk.
-    void vypisInventar()
-    {
 
+    //prozatim, mozna predelat na vraceni stringu idk.
+    String vypisInventar()
+    {
+        if(inventar.isEmpty() || inventar == null)
+        {
+            return "Nic nemáš v inventáři";
+        }
+
+        String vratitText = "";
+        for (Predmet obj : inventar.keySet())
+        {
+            int pocet = inventar.get(obj);
+            vratitText += obj + "-" + pocet + "\n";
+
+        }
+        return vratitText;
+
+
+    }
+
+    public Lokace getAcctualLokace() {
+        return acctualLokace;
+    }
+
+    public void setAcctualLokace(Lokace acctualLokace) {
+        this.acctualLokace = acctualLokace;
+    }
+
+    public int getActualSector() {
+        return actualSector;
+    }
+
+    public void setActualSector(int actualSector) {
+        this.actualSector = actualSector;
     }
 
     //tostejny
-    void vypisStaus()
+    String vypisStaus()
     {
-
+        String vratitText = "";
+        vratitText =  "zdravi " + getZdravi() + " Lokace " + acctualLokace + " sektor " + actualSector;
+        return vratitText;
     }
 
     void vypijPivo()
     {
+        int pocet_piv = 0;
+        pocet_piv = inventar.get(Predmet.PIVO);
 
+        if (pocet_piv > 0)
+        {
+            this.odeberPredmet(Predmet.PIVO,1);
+            this.priberZdravi(30);
+        }
     }
 
 }

@@ -14,17 +14,17 @@ public class Lokace {
 
     Lokace getPredchoziLokace()
     {
-
+       return predchoziLokace;
     }
 
     Lokace getDalsiLokace()
     {
-
+     return dalsiLokace;
     }
 
-    Sektor getSektor(int sektory)
+    Sektor getSektor(int cisloSektoru)
     {
-
+        return sektory.get(cisloSektoru);
     }
 
 
