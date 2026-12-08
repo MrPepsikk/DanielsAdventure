@@ -10,13 +10,23 @@ public class Sektor {
         this.npcs = npcs;
     }
 
-    void sebratPredmety(Hrac hrac)
+    String sebratPredmety(Hrac hrac)
    {
+       String vrat = "";
       for (Predmet obj : predmety.keySet())
       {
+          if (predmety.get(obj) > 0)
+          {
+              vrat += "Sebral jsi: " + obj + " | Pocet: " + predmety.get(obj) + "\n";
+          }
          hrac.pridejPredmet(obj,predmety.get(obj));
          predmety.put(obj,0);
       }
+       if (vrat.isEmpty())
+       {
+           vrat = "V sektoru nejsou zadne predmety.";
+       }
+       return vrat;
    }
 
    void getNpcs(ArrayList<NPC> predat)

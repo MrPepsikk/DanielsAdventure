@@ -90,9 +90,7 @@ public class HerniLogika {
                 break;
             case "prozkoumat":
                 // Sektory hrace jsou cislovane od 1, ArrayList od 0.
-                hrac.getAcctualLokace()
-                        .getSektor(hrac.getActualSector() - 1)
-                        .sebratPredmety(hrac);
+                System.out.println(hrac.getAcctualLokace().getSektor(hrac.getActualSector() - 1).sebratPredmety(hrac));
                 break;
             case "vratit":
                 break;
@@ -230,33 +228,37 @@ public class HerniLogika {
     {
 
         Souboj souboj = new Souboj(hrac, nepratele, 3);
+        System.out.println("Zacatek souboje!!! Byl jsi prepaden");
         while (!souboj.jeSoubojUkoncen()) {
+
             System.out.println(souboj.vypsatStav());
             System.out.println("uderit, vrhnout, bum, vylecit, posilit, vyhnout, tah");
+            System.out.println("Syntax: uderit 3       (timto uderite enemy cislo 3)");
+            System.out.println("Syntax: vylecit spotrebuje pivo, posilit houbu");
             String[] prikaz = scanner.nextLine().trim().split("\\s+"); //fuj
 
             try {
                 switch (prikaz[0]) {
                     case "uderit":
-                        souboj.uderit(Integer.parseInt(prikaz[1]));
+                        System.out.println(souboj.uderit(Integer.parseInt(prikaz[1])));
                         break;
                     case "vrhnout":
-                        souboj.vrhnout(Integer.parseInt(prikaz[1]));
+                        System.out.println(souboj.vrhnout(Integer.parseInt(prikaz[1])));
                         break;
                     case "bum":
-                        souboj.bum();
+                        System.out.println(souboj.bum());
                         break;
                     case "vylecit":
-                        souboj.vylecit();
+                        System.out.println(souboj.vylecit());
                         break;
                     case "posilit":
-                        souboj.posilit();
+                        System.out.println(souboj.posilit());
                         break;
                     case "vyhnout":
-                        souboj.vyhnout();
+                        System.out.println(souboj.vyhnout());
                         break;
                     case "tah":
-                        souboj.ukonciTah();
+                        System.out.println(souboj.ukonciTah());
                         break;
                     default:
                         System.out.println("Neznamy přikaz.");
