@@ -38,7 +38,8 @@ public class Uloziste {
         }
     }
 
-    public void nacti(Hrac hrac, List<Lokace> lokace) {
+    /** Načte základní stav hráče. Při chybě jej ponechá beze změny. */
+    public boolean nacti(Hrac hrac, List<Lokace> lokace) {
         try {
             String text = Files.readString(Path.of(kamSeUlozilo));
 
@@ -46,41 +47,59 @@ public class Uloziste {
             String nazevLokace = najdiText(text, "\"lokace\":");
             int sektor = Integer.parseInt(najdiHodnotu(text, "\"sektor\":"));
 
-            int rozdil = zdravi - hrac.getZdravi();
-            if (rozdil > 0) {
-                hrac.priberZdravi(rozdil);
-            } else if (rozdil < 0) {
-                hrac.uberZdravi(-rozdil);
+            if (zdravi < 0 || zdravi > hrac.getMaximalniZdravi()) {
+                throw new IllegalArgumentException("Neplatné zdraví hráče.");
             }
-
+            Lokace cilovaLokace = null;
             for (Lokace l : lokace) {
                 if (l.toString().equals(nazevLokace)) {
-                    hrac.setAcctualLokace(l);
+                    cilovaLokace = l;
                     break;
                 }
             }
-            hrac.setActualSector(sektor);
+            if (cilovaLokace == null || sektor < 1 || sektor > cilovaLokace.getPocetSektoru()) {
+                throw new IllegalArgumentException("Neplatná lokace nebo sektor.");
+            }
 
             HashMap<Predmet, Integer> novyInventar = new HashMap<>();
             for (Predmet p : Predmet.values()) {
                 String klic = "\"" + p.name() + "\":";
                 if (text.contains(klic)) {
                     int pocet = Integer.parseInt(najdiHodnotu(text, klic));
+                    if (pocet < 0) {
+                        throw new IllegalArgumentException("Neplatný počet předmětů: " + p);
+                    }
                     if (pocet > 0) {
                         novyInventar.put(p, pocet);
                     }
                 }
             }
+
+            // Teprve po ověření všech hodnot změníme hráče.
+            int rozdil = zdravi - hrac.getZdravi();
+            if (rozdil > 0) {
+                hrac.priberZdravi(rozdil);
+            } else if (rozdil < 0) {
+                hrac.uberZdravi(-rozdil);
+            }
+            hrac.setAcctualLokace(cilovaLokace);
+            hrac.setActualSector(sektor);
             hrac.setInventar(novyInventar);
 
             System.out.println("Načteno ze " + kamSeUlozilo);
-        } catch (Exception e) {
+            return true;
+        } catch (IOException | RuntimeException e) {
             System.out.println("Chyba při načítání: " + e.getMessage());
+            return false;
         }
     }
 
     private String najdiHodnotu(String text, String klic) {
-        int start = text.indexOf(klic) + klic.length();
+        int pozice = text.indexOf(klic);
+        if (pozice < 0) {
+            throw new IllegalArgumentException("Chybí klíč: " + klic);
+        }
+        int start = pozice + klic.length();
         int end = text.indexOf(",", start);
         if (end == -1) {
             end = text.indexOf("\n", start);
@@ -89,7 +108,11 @@ public class Uloziste {
     }
 
     private String najdiText(String text, String klic) {
-        int start = text.indexOf(klic) + klic.length();
+        int pozice = text.indexOf(klic);
+        if (pozice < 0) {
+            throw new IllegalArgumentException("Chybí klíč: " + klic);
+        }
+        int start = pozice + klic.length();
         int prvniUvozovka = text.indexOf("\"", start) + 1;
         int druhaUvozovka = text.indexOf("\"", prvniUvozovka);
         return text.substring(prvniUvozovka, druhaUvozovka);

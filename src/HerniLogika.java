@@ -26,7 +26,7 @@ public class HerniLogika {
         hlavniPrikazy.zaregistruj(new PrikazStatus(hrac));
         hlavniPrikazy.zaregistruj(new PrikazInventar(this));
         hlavniPrikazy.zaregistruj(new PrikazAkce(this));
-        hlavniPrikazy.zaregistruj(new PrikazBezParametru("konec", "Ukončí rozehranou hru bez automatického uložení.",
+        hlavniPrikazy.zaregistruj(new PrikazBezParametru("konec", "Vrátí se do hlavního menu bez automatického uložení.",
                 () -> stav = StavHry.UKONCENA));
         pridejNapovedu(hlavniPrikazy);
 
@@ -38,7 +38,7 @@ public class HerniLogika {
         prikazyAkci.zaregistruj(new PrikazBezParametru("jit_zpet", "Vrátí se o sektor zpět.", () -> pohyb(-1)));
         prikazyAkci.zaregistruj(new PrikazBezParametru("prozkoumat", "Sebere předměty v sektoru.", this::prozkoumat));
         prikazyAkci.zaregistruj(new PrikazBezParametru("ulozit", "Uloží hru.", this::ulozitHru));
-        prikazyAkci.zaregistruj(new PrikazBezParametru("nacist", "Načte uloženou pozici.", () -> uloziste.nacti(hrac, lokace)));
+        prikazyAkci.zaregistruj(new PrikazBezParametru("nacist", "Načte uloženou pozici.", this::nacistBehemHry));
         pridejNavrat(prikazyAkci);
         pridejNapovedu(prikazyAkci);
     }
@@ -69,8 +69,19 @@ public class HerniLogika {
     }
 
     void hra() {
-        System.out.println("Doma doslo jidlo vyrazis ven.");
-        setkani();
+        hra(true);
+    }
+
+    /** Nová hra zobrazí úvod, načtená hra naváže na uloženou pozici. */
+    void hra(boolean novaHra) {
+        if (novaHra) {
+            System.out.println("Doma doslo jidlo vyrazis ven.");
+        } else {
+            System.out.println("Pokračuješ v uložené hře.");
+        }
+        if (hrac.getZdravi() > 0) {
+            setkani();
+        }
 
         while (stav == StavHry.PROBIHA && hrac.getZdravi() > 0) {
             System.out.println("Dostupné činnosti: " + hlavniPrikazy.vypisPrikazy());
@@ -124,6 +135,17 @@ public class HerniLogika {
             }
         }
         uloziste.uloz(hrac, aktualniInventar);
+    }
+
+    /** Vrací informaci o úspěchu, aby menu nespustilo hru po chybě načtení. */
+    public boolean nactiHru() {
+        return uloziste.nacti(hrac, lokace);
+    }
+
+    private void nacistBehemHry() {
+        if (nactiHru() && hrac.getZdravi() > 0) {
+            setkani();
+        }
     }
 
     void pohyb(int smer)

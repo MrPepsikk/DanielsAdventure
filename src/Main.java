@@ -7,11 +7,14 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        //tady to proste udela hru bruh
-        System.out.println("OOga booga");
+        // Scanner vlastní Main, menu a hra jej pouze sdílejí.
+        try (Scanner scanner = new Scanner(System.in)) {
+            new Menu(scanner).spust();
+        }
+    }
 
-
-        //placeholder vytvorenych lokaci and stuff
+    /** Vytvoří vždy nový, nezávislý herní svět. */
+    public static HerniLogika vytvorHru(Scanner scanner) {
         Lokace pozemek = lokace("Danielův pozemek",
                 sektor(Map.of(Predmet.PIVO, 2, Predmet.VRHACI_NUZ, 2)),
                 sektor(Map.of(), new NPC("Výběrčí daní", 20, 20, 2, 10, 5)),
@@ -67,8 +70,7 @@ public class Main {
         Hrac hrac = new Hrac("Daniel", 20, 20,
                 new HashMap<>(Map.of(Predmet.KUKRI, 1)), pozemek, 1);
 
-        HerniLogika hra = new HerniLogika(hrac, lokace, new Scanner(System.in));
-        hra.hra();
+        return new HerniLogika(hrac, lokace, scanner);
     }
 
     static Sektor sektor(Map<Predmet, Integer> predmety, NPC... npcs) {
@@ -81,9 +83,3 @@ public class Main {
 
 
 }
-
-
-
-
-
-
