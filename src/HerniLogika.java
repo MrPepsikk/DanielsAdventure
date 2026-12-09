@@ -282,7 +282,7 @@ public class HerniLogika {
                 System.out.println("Neplatny prikaz.");
             }
         }
-// test
+
         if (hrac.getZdravi() > 0)
             System.out.println("Vyhral jsi souboj.");
     }
