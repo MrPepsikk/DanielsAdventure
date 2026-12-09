@@ -1,6 +1,8 @@
+package postavy;
+
 import java.util.Objects;
 
-public class NPC extends Postava{
+public class NPC extends Postava {
 
 
     private final TypNPC typ;
@@ -10,7 +12,7 @@ public class NPC extends Postava{
 
     public NPC(String jmeno, TypNPC typ, int zdravi, int maximalniZdravi, int sila, int vzdalenost, int vzdalenostProUtok) {
         super(jmeno, zdravi, maximalniZdravi);
-        this.typ = Objects.requireNonNull(typ, "Typ NPC nesmí být null.");
+        this.typ = Objects.requireNonNull(typ, "Typ postavy.NPC nesmí být null.");
         this.sila = sila;
         this.vzdalenost = vzdalenost;
         this.vzdalenostProUtok = vzdalenostProUtok;
@@ -25,7 +27,7 @@ public class NPC extends Postava{
     }
 
     //logika toho jak se ma hejbnout, pripadne damage hrace
-    void udelejTah(Hrac hrac)
+    public void udelejTah(Hrac hrac)
     {
         if(this.getZdravi() > 0)
         {

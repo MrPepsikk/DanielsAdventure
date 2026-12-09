@@ -1,3 +1,5 @@
+package postavy;
+
 public abstract class Postava {
     private String jmeno;
     private int zdravi;
@@ -14,7 +16,7 @@ public abstract class Postava {
         return jmeno;
     }
 
-    void uberZdravi(int poskozeni)
+    public void uberZdravi(int poskozeni)
     {
         //chyba kdyz poskozeni zaporn pak hodit
         if(zdravi - poskozeni < 0)
@@ -26,7 +28,7 @@ public abstract class Postava {
             zdravi = zdravi - poskozeni;
         }
     }
-    void priberZdravi(int kolik)
+    public void priberZdravi(int kolik)
     {
         //vstup by nemel byt zaporny
         if(zdravi + kolik > maximalniZdravi)
@@ -39,7 +41,7 @@ public abstract class Postava {
         }
     }
 
-    int getZdravi()
+    public int getZdravi()
     {
         return this.zdravi;
     }

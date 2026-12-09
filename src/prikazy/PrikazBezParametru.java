@@ -1,3 +1,5 @@
+package prikazy;
+
 /** Příkaz, který nepotřebuje žádné argumenty. */
 public class PrikazBezParametru implements IPrikaz {
     private final String nazev;

@@ -1,6 +1,12 @@
+package postavy;
+
+import mapa.Lokace;
+
+import predmety.Predmet;
+
 import java.util.HashMap;
 
-public class Hrac extends Postava{
+public class Hrac extends Postava {
 
 
     public Hrac(String jmeno, int zdravi, int maximalniZdravi, HashMap<Predmet, Integer> inventar, Lokace acctualLokace, int actualSector) {
@@ -15,7 +21,7 @@ public class Hrac extends Postava{
     private Lokace acctualLokace;
     private int actualSector;
 
-    void pridejPredmet( Predmet vec, int pocet)
+    public void pridejPredmet( Predmet vec, int pocet)
     {
         //pocet kladny overit
         if(inventar.containsKey(vec))
@@ -29,7 +35,7 @@ public class Hrac extends Postava{
 
 
     }
-    void odeberPredmet(Predmet vec, int pocet)
+    public void odeberPredmet(Predmet vec, int pocet)
     {
         //pocet jen kladny!!!!
         if(inventar.containsKey(vec))
@@ -47,7 +53,7 @@ public class Hrac extends Postava{
 
     }
 
-    int pocetPredmetu(Predmet vec)
+    public int pocetPredmetu(Predmet vec)
     {
         if(inventar.containsKey(vec))
         {
@@ -62,7 +68,7 @@ public class Hrac extends Postava{
 
 
     //prozatim, mozna predelat na vraceni stringu idk.
-    String vypisInventar()
+    public String vypisInventar()
     {
         if(inventar.isEmpty() || inventar == null)
         {
@@ -102,14 +108,14 @@ public class Hrac extends Postava{
     }
 
     //tostejny
-    String vypisStaus()
+    public String vypisStaus()
     {
         String vratitText = "";
-        vratitText =  "zdravi " + getZdravi() + " Lokace " + acctualLokace + " sektor " + actualSector;
+        vratitText =  "zdravi " + getZdravi() + " mapa.Lokace " + acctualLokace + " sektor " + actualSector;
         return vratitText;
     }
 
-    void vypijPivo()
+    public void vypijPivo()
     {
 
         int pocet_piv = pocetPredmetu(Predmet.PIVO);

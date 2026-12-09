@@ -1,3 +1,7 @@
+package prikazy;
+
+import hra.HerniLogika;
+
 /** Otevře nabídku pohybu, průzkumu a ukládání. */
 public class PrikazAkce extends PrikazBezParametru {
     public PrikazAkce(HerniLogika hra) {

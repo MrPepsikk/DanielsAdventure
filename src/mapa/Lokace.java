@@ -1,3 +1,5 @@
+package mapa;
+
 import java.util.ArrayList;
 
 public class Lokace {
@@ -19,18 +21,18 @@ public class Lokace {
         this.predchoziLokace = predchoziLokace;
     }
 
-    int getPocetSektoru()
+    public int getPocetSektoru()
     {
         //placeholder
         return sektory.size();
     }
 
-    Lokace getPredchoziLokace()
+    public Lokace getPredchoziLokace()
     {
        return predchoziLokace;
     }
 
-    Lokace getDalsiLokace()
+    public Lokace getDalsiLokace()
     {
      return dalsiLokace;
     }
@@ -40,7 +42,7 @@ public class Lokace {
         return nazev;
     }
 
-    Sektor getSektor(int cisloSektoru)
+    public Sektor getSektor(int cisloSektoru)
     {
         return sektory.get(cisloSektoru);
     }

@@ -1,10 +1,17 @@
+package mechaniky;
+
+import postavy.Hrac;
+import predmety.Predmet;
+
+import postavy.TypNPC;
+
 public class Interakce {
     private final Hrac hrac;
     private final TypNPC typ;
 
     public Interakce(Hrac hrac, TypNPC typ) {
         if (typ != TypNPC.OBCHODNIK && typ != TypNPC.ZEBRAK) {
-            throw new IllegalArgumentException("S tímto typem NPC nelze obchodovat ani vyjednávat.");
+            throw new IllegalArgumentException("S tímto typem postavy.NPC nelze obchodovat ani vyjednávat.");
         }
         this.hrac = hrac;
         this.typ = typ;
@@ -12,12 +19,12 @@ public class Interakce {
 
     private void overTyp(TypNPC ocekavanyTyp) {
         if (typ != ocekavanyTyp) {
-            throw new IllegalStateException("Neplatná interakce pro typ NPC: " + typ);
+            throw new IllegalStateException("Neplatná interakce pro typ postavy.NPC: " + typ);
         }
     }
 
     //obchodnik
-    String prijmoutObchod()
+    public String prijmoutObchod()
     {
         overTyp(TypNPC.OBCHODNIK);
 
@@ -33,7 +40,7 @@ public class Interakce {
     }
 
     //obchodnik
-    boolean pokusOKradez()
+    public boolean pokusOKradez()
     {
         overTyp(TypNPC.OBCHODNIK);
         if (Math.random() < 0.5)
@@ -46,14 +53,14 @@ public class Interakce {
     }
 
     //obchodnik
-    String odejit()
+    public String odejit()
     {
         overTyp(TypNPC.OBCHODNIK);
 
         return "Odešel jsi od obchodníka.";
     }
     //bezdomovec
-    String prijmoutZebrani()
+    public String prijmoutZebrani()
     {
         overTyp(TypNPC.ZEBRAK);
 
@@ -66,7 +73,7 @@ public class Interakce {
     }
 
     //bezdomovec
-    boolean odmitnoutZebrani()
+    public boolean odmitnoutZebrani()
     {
         overTyp(TypNPC.ZEBRAK);
 

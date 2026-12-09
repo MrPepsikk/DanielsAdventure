@@ -1,3 +1,13 @@
+package hra;
+
+import mapa.Lokace;
+import mapa.Sektor;
+import postavy.Hrac;
+import postavy.NPC;
+import postavy.TypNPC;
+import predmety.Predmet;
+import ui.Menu;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;

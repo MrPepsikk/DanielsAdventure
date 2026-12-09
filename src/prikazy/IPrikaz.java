@@ -1,3 +1,5 @@
+package prikazy;
+
 /** Společné rozhraní všech herních příkazů. */
 public interface IPrikaz {
     String getNazev();

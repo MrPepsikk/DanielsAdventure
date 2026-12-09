@@ -1,3 +1,9 @@
+package ukladani;
+
+import postavy.Hrac;
+import predmety.Predmet;
+import mapa.Lokace;
+
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;

@@ -1,3 +1,10 @@
+package mechaniky;
+
+import postavy.Hrac;
+import predmety.Predmet;
+
+import postavy.NPC;
+
 import java.util.ArrayList;
 
 public class Souboj {
@@ -15,7 +22,7 @@ public class Souboj {
    //musim nejak vypisovat status toho co se stalo. Treba udelat promenou status String? A tam budou funkce zapisovat?
 
 
-    boolean jeSoubojUkoncen()
+    public boolean jeSoubojUkoncen()
     {
         if (hrac.getZdravi() <= 0)
         {
@@ -35,7 +42,7 @@ public class Souboj {
     }
 
 
-    String uderit(int cil)
+    public String uderit(int cil)
     {
 
         //asi nejak resit mrtvy, jako zdravi nejde do minus ale nema to moc pointu hazet do mrtvych. Pak az predavame stav tak by jsme to meli brat jako kdyby hrac dal spatne jmeno, a v stavu bitvy nevypisovat mrtveho enemaka
@@ -83,7 +90,7 @@ public class Souboj {
 
 
 
-    String vrhnout(int cil)
+    public String vrhnout(int cil)
     {
 
         String vrat = "Nevrhl jsi nuz";
@@ -125,7 +132,7 @@ public class Souboj {
     }
 
 
-    String ukonciTah()
+    public String ukonciTah()
     {
         String vrat = "Tah nepratel:\n";
         for(NPC enemy : nepratele)
@@ -143,10 +150,10 @@ public class Souboj {
     }
 
 
-    String vypsatStav()
+    public String vypsatStav()
     {
         String vratitString = "";
-        vratitString += "Hrac: " + hrac.getJmeno() + " | Zdravi: " + hrac.getZdravi() + " | AP: " + actionPoints + "\n";
+        vratitString += "postavy.Hrac: " + hrac.getJmeno() + " | Zdravi: " + hrac.getZdravi() + " | AP: " + actionPoints + "\n";
         for (int i = 0; i < nepratele.size(); i++) {
             NPC enemy = nepratele.get(i);
             if (enemy.getZdravi() > 0) {
@@ -157,7 +164,7 @@ public class Souboj {
     }
 
 
-    String bum()
+    public String bum()
     {
         String vrat = "Nepouzil jsi bombu";
         if (hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA) > 0 && actionPoints >= Predmet.TRUBKOVA_BOMBA.getCenaAkce())
@@ -182,7 +189,7 @@ public class Souboj {
     }
 
 
-    String  vylecit()
+    public String  vylecit()
     {
         if (hrac.getZdravi() >= hrac.getMaximalniZdravi())
         {
@@ -202,7 +209,7 @@ public class Souboj {
     }
 
 
-    String posilit()
+    public String posilit()
     {
         String vrat = "Nemas zadnou lysohlavku";
         if (hrac.pocetPredmetu(Predmet.LYSOHLAVKA) > 0) {
@@ -215,7 +222,7 @@ public class Souboj {
     }
 
 
-    String vyhnout()
+    public String vyhnout()
     {
         if (actionPoints <= 0)
         {

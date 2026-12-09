@@ -1,3 +1,5 @@
+package predmety;
+
 public enum Predmet
 {
     //prozatim

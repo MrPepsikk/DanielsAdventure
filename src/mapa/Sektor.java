@@ -1,3 +1,9 @@
+package mapa;
+
+import postavy.Hrac;
+import postavy.NPC;
+import predmety.Predmet;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -10,7 +16,7 @@ public class Sektor {
         this.npcs = npcs;
     }
 
-    String sebratPredmety(Hrac hrac)
+    public String sebratPredmety(Hrac hrac)
    {
        String vrat = "";
       for (Predmet obj : predmety.keySet())
@@ -31,7 +37,7 @@ public class Sektor {
        return vrat;
    }
 
-   void getNpcs(ArrayList<NPC> predat)
+   public void getNpcs(ArrayList<NPC> predat)
    {
 
       //asi pak kontrolovat jestli jsou vubec zivy, pak az predavat? Mrtvoly tam muzou zustat I guess, nemusime mazat podle me.

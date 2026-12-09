@@ -1,3 +1,9 @@
+package ui;
+
+import hra.Main;
+
+import hra.HerniLogika;
+
 import java.util.Scanner;
 
 /** Hlavní menu řídí spuštění, načtení a opakování jednotlivých her. */

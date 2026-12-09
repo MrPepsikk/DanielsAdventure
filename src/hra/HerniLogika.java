@@ -1,3 +1,22 @@
+package hra;
+
+import mapa.Lokace;
+import mapa.Sektor;
+import mechaniky.Interakce;
+import mechaniky.Souboj;
+import postavy.Hrac;
+import postavy.NPC;
+import postavy.TypNPC;
+import predmety.Predmet;
+import prikazy.PrikazStatus;
+import prikazy.PrikazBezParametru;
+import prikazy.PrikazSCilem;
+import ukladani.Uloziste;
+
+import prikazy.PrikazAkce;
+import prikazy.PrikazInventar;
+import prikazy.SpravcePrikazu;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
@@ -68,12 +87,12 @@ public class HerniLogika {
         }
     }
 
-    void hra() {
+    public void hra() {
         hra(true);
     }
 
     /** Nová hra zobrazí úvod, načtená hra naváže na uloženou pozici. */
-    void hra(boolean novaHra) {
+    public void hra(boolean novaHra) {
         if (novaHra) {
             System.out.println("Doma doslo jidlo vyrazis ven.");
         } else {
@@ -99,7 +118,7 @@ public class HerniLogika {
         }
     }
 
-    void inventar() {
+    public void inventar() {
         System.out.println(hrac.vypisInventar());
         System.out.println(prikazyInventare.vypisPrikazy());
         provedPrikaz(prikazyInventare);
@@ -116,7 +135,7 @@ public class HerniLogika {
         }
     }
 
-    void akce() {
+    public void akce() {
         System.out.println(prikazyAkci.vypisPrikazy());
         provedPrikaz(prikazyAkci);
     }
