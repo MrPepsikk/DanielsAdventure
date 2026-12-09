@@ -10,9 +10,18 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 public class Uloziste {
-    private String kamSeUlozilo = "uloziste.json";
+    private final Path kamSeUlozilo;
+
+    public Uloziste() {
+        this(Path.of("uloziste.json"));
+    }
+
+    public Uloziste(Path kamSeUlozilo) {
+        this.kamSeUlozilo = Objects.requireNonNull(kamSeUlozilo, "Cesta k uložené pozici nesmí být null.");
+    }
 
     public void uloz(Hrac hrac, HashMap<Predmet, Integer> inventar) {
         StringBuilder json = new StringBuilder();
@@ -36,7 +45,7 @@ public class Uloziste {
         json.append("  }\n");
         json.append("}");
 
-        try (FileWriter writer = new FileWriter(kamSeUlozilo)) {
+        try (FileWriter writer = new FileWriter(kamSeUlozilo.toFile())) {
             writer.write(json.toString());
             System.out.println("Pozice byla uložena do souboru " + kamSeUlozilo + ".");
         } catch (IOException e) {
@@ -47,7 +56,7 @@ public class Uloziste {
     /** Načte základní stav hráče. Při chybě jej ponechá beze změny. */
     public boolean nacti(Hrac hrac, List<Lokace> lokace) {
         try {
-            String text = Files.readString(Path.of(kamSeUlozilo));
+            String text = Files.readString(kamSeUlozilo);
 
             int zdravi = Integer.parseInt(najdiHodnotu(text, "\"zdravi\":"));
             String nazevLokace = najdiText(text, "\"lokace\":");
