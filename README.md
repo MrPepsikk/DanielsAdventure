@@ -1,17 +1,19 @@
-Členi týmu:
-Pavel Zenáhlík (ZenytPablo),
-David Topol (MrPepsikk),
-Jakub Hušek (zero-devv),
-Vojtěch Vízner (Vojta536)
+# Danielovo dobrodružství
 
-## Sestavení a spuštění
+Textová adventura v Javě.
 
-Projekt vyžaduje JDK 17 nebo novější a Maven.
+Tým: Pavel Zenáhlík, David Topol, Jakub Hušek, Vojtěch Vízner
+
+Požadavky: JDK 17+ a Maven.
+
+Spuštění:
 
 ```bash
-mvn test
-mvn package
 mvn exec:java
 ```
 
-Testy JUnit ukládejte do složky `test/` se stejnou strukturou balíčků jako zdrojový kód.
+Testy:
+
+```bash
+mvn test
+```
