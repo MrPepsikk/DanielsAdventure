@@ -11,7 +11,7 @@ public class Interakce {
 
     public Interakce(Hrac hrac, TypNPC typ) {
         if (typ != TypNPC.OBCHODNIK && typ != TypNPC.ZEBRAK) {
-            throw new IllegalArgumentException("S tímto typem postavy.NPC nelze obchodovat ani vyjednávat.");
+            throw new IllegalArgumentException("S tímto typem postavy nelze obchodovat ani vyjednávat.");
         }
         this.hrac = hrac;
         this.typ = typ;
@@ -19,7 +19,7 @@ public class Interakce {
 
     private void overTyp(TypNPC ocekavanyTyp) {
         if (typ != ocekavanyTyp) {
-            throw new IllegalStateException("Neplatná interakce pro typ postavy.NPC: " + typ);
+            throw new IllegalStateException("Neplatná interakce pro typ postavy: " + typ);
         }
     }
 
@@ -30,12 +30,12 @@ public class Interakce {
 
         if(hrac.pocetPredmetu(Predmet.PIVO) < 1)
         {
-            return "Nemas zadne pivo.";
+            return "Nemáš žádné pivo, které bys mohl nabídnout.";
         }
 
         hrac.odeberPredmet(Predmet.PIVO, 1);
         hrac.pridejPredmet(Predmet.VRHACI_NUZ, 1);
-        return "Vyměnil jsi pivo za vrhací nůž.";
+        return "Obchod dokončen: odevzdal jsi pivo a získal vrhací nůž.";
 
     }
 
@@ -57,7 +57,7 @@ public class Interakce {
     {
         overTyp(TypNPC.OBCHODNIK);
 
-        return "Odešel jsi od obchodníka.";
+        return "Rozhodl ses odejít bez obchodu.";
     }
     //bezdomovec
     public String prijmoutZebrani()
@@ -65,11 +65,11 @@ public class Interakce {
         overTyp(TypNPC.ZEBRAK);
 
         if (hrac.pocetPredmetu(Predmet.PIVO) < 1)
-            return "Nemáš žádné pivo.";
+            return "Nemáš žádné pivo, které bys mohl darovat.";
 
         hrac.odeberPredmet(Predmet.PIVO, 1);
 
-        return "Dal jsi bezdomovci pivo.";
+        return "Daroval jsi bezdomovci pivo.";
     }
 
     //bezdomovec

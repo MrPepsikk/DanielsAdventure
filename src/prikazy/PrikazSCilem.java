@@ -32,7 +32,7 @@ public class PrikazSCilem implements IPrikaz {
         try {
             cil = Integer.parseInt(parametry[0]);
         } catch (NumberFormatException e) {
-            System.out.println("Značka nepřítele musí být celé číslo.");
+            System.out.println("Číslo cíle musí být celé číslo.");
             return;
         }
         // Kontrolu existence cíle a akčních bodů nadále řeší mechaniky.Souboj.

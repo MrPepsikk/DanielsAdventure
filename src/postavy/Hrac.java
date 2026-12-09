@@ -72,14 +72,14 @@ public class Hrac extends Postava {
     {
         if(inventar.isEmpty() || inventar == null)
         {
-            return "Nic nemáš v inventáři";
+            return "Tvůj inventář je prázdný.";
         }
 
         String vratitText = "";
         for (Predmet obj : inventar.keySet())
         {
             int pocet = inventar.get(obj);
-            vratitText += obj + "-" + pocet + "\n";
+            vratitText += obj.getNazev() + " × " + pocet + "\n";
 
         }
         return vratitText;
@@ -110,9 +110,9 @@ public class Hrac extends Postava {
     //tostejny
     public String vypisStaus()
     {
-        String vratitText = "";
-        vratitText =  "zdravi " + getZdravi() + " mapa.Lokace " + acctualLokace + " sektor " + actualSector;
-        return vratitText;
+        return "Zdraví: " + getZdravi() + "/" + getMaximalniZdravi()
+                + " | Lokace: " + acctualLokace + " | Sektor: " + actualSector
+                + "/" + acctualLokace.getPocetSektoru();
     }
 
     public void vypijPivo()

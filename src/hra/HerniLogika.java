@@ -94,16 +94,31 @@ public class HerniLogika {
     /** Nová hra zobrazí úvod, načtená hra naváže na uloženou pozici. */
     public void hra(boolean novaHra) {
         if (novaHra) {
-            System.out.println("Doma doslo jidlo vyrazis ven.");
+            System.out.println("""
+
+                    ========================================
+                              PROLOG
+                    ========================================
+                    Doma došlo jídlo. Daniel vyráží do světa,
+                    aby našel něco k snědku.
+                    """);
         } else {
-            System.out.println("Pokračuješ v uložené hře.");
+            System.out.println("""
+
+                    ========================================
+                         POKRAČOVÁNÍ V DOBRODRUŽSTVÍ
+                    ========================================
+                    Navazuješ tam, kde tvá cesta skončila.
+                    """);
         }
         if (hrac.getZdravi() > 0) {
             setkani();
         }
 
         while (stav == StavHry.PROBIHA && hrac.getZdravi() > 0) {
-            System.out.println("Dostupné činnosti: " + hlavniPrikazy.vypisPrikazy());
+            System.out.println("\nPŘÍKAZY");
+            System.out.println("--------");
+            System.out.println(hlavniPrikazy.vypisPrikazy());
             provedPrikaz(hlavniPrikazy);
         }
 
@@ -111,31 +126,60 @@ public class HerniLogika {
             stav = StavHry.PROHRA;
         }
         switch (stav) {
-            case VYHRA -> System.out.println("Dostal jsi se domů. Vyhrál jsi!");
-            case PROHRA -> System.out.println("Daniel zemřel. Prohrál jsi.");
-            case UKONCENA -> System.out.println("Hra byla ukončena.");
+            case VYHRA -> System.out.println("""
+
+                    ========================================
+                              VÍTĚZSTVÍ
+                    ========================================
+                    Daniel se vrací domů s jídlem.
+                    Jeho dobrodružství je u konce.
+                    """);
+            case PROHRA -> System.out.println("""
+
+                    ========================================
+                           KONEC CESTY
+                    ========================================
+                    Daniel padl dřív, než se mu podařilo
+                    vrátit domů.
+                    """);
+            case UKONCENA -> System.out.println("""
+
+                    ========================================
+                       DOBRODRUŽSTVÍ PŘERUŠENO
+                    ========================================
+                    Vrátil ses do hlavního menu.
+                    """);
             default -> { }
         }
     }
 
     public void inventar() {
+        System.out.println("\n========================================");
+        System.out.println("                 INVENTÁŘ");
+        System.out.println("========================================");
         System.out.println(hrac.vypisInventar());
+        System.out.println("\nCO CHCEŠ UDĚLAT?");
+        System.out.println("----------------");
         System.out.println(prikazyInventare.vypisPrikazy());
         provedPrikaz(prikazyInventare);
     }
 
     private void leceni() {
         if (hrac.getZdravi() == hrac.getMaximalniZdravi()) {
-            System.out.println("Už máš plné zdraví.");
+            System.out.println("Jsi v plné síle. Léčení teď nepotřebuješ.");
         } else if (hrac.pocetPredmetu(Predmet.PIVO) > 0) {
             hrac.vypijPivo();
-            System.out.println("Vypil jsi pivo. Zdraví: " + hrac.getZdravi());
+            System.out.println("Napil ses piva. Zdraví: " + hrac.getZdravi()
+                    + "/" + hrac.getMaximalniZdravi() + ".");
         } else {
-            System.out.println("Nemáš pivo.");
+            System.out.println("Nemáš žádné pivo, kterým by ses mohl vyléčit.");
         }
     }
 
     public void akce() {
+        System.out.println("\n========================================");
+        System.out.println("                  AKCE");
+        System.out.println("========================================");
         System.out.println(prikazyAkci.vypisPrikazy());
         provedPrikaz(prikazyAkci);
     }
@@ -179,7 +223,7 @@ public class HerniLogika {
                     hrac.setActualSector(1);
                     stav = StavHry.VYHRA;
                 } else {
-                    System.out.println("Nemas potraviny.");
+                    System.out.println("Ještě nemáš potraviny. Cesta domů musí počkat.");
                 }
                 return;
             }
@@ -194,7 +238,7 @@ public class HerniLogika {
             if (sektor < 1)
             {
                 if (aktualni.getPredchoziLokace() == null) {
-                    System.out.println("Dál zpět nemůžeš.");
+                    System.out.println("Tímto směrem už cesta nevede.");
                     return;
                 }
 
@@ -208,7 +252,10 @@ public class HerniLogika {
         hrac.setAcctualLokace(aktualni);
         hrac.setActualSector(sektor);
 
-        System.out.println("Vstoupil jsi do sektoru " + sektor + " z " + aktualni.getPocetSektoru());
+        System.out.println("\n----------------------------------------");
+        System.out.println(aktualni.toString().toUpperCase(Locale.ROOT));
+        System.out.println("SEKTOR " + sektor + " Z " + aktualni.getPocetSektoru());
+        System.out.println("----------------------------------------");
 
         setkani();
 
@@ -225,7 +272,7 @@ public class HerniLogika {
             if (npc.getZdravi() <= 0) {
                 continue;
             }
-            System.out.println("Narazil jsi na: " + npc.getJmeno());
+            System.out.println("\n>>> SETKÁNÍ: " + npc.getJmeno().toUpperCase(Locale.ROOT) + " <<<");
 
             // Jméno slouží pouze k výpisu. O chování rozhoduje enum.
             switch (npc.getTyp()) {
@@ -246,7 +293,8 @@ public class HerniLogika {
     private void zebrani(NPC npc, ArrayList<NPC> nepratele) {
         Interakce interakce = new Interakce(hrac, npc.getTyp());
         while (stav == StavHry.PROBIHA) {
-            System.out.println(npc.getJmeno() + " tě žádá o pivo: prijmout, odmitnout");
+            System.out.println(npc.getJmeno() + " tě žádá o pivo.");
+            System.out.println("Zvol: prijmout | odmitnout");
             String volba = nactiVstup();
             if (volba == null) return;
 
@@ -256,22 +304,22 @@ public class HerniLogika {
             }
             if (volba.equals("odmitnout") || volba.equals("prijmout")) {
                 if (volba.equals("prijmout")) {
-                    System.out.println("Nemáš žádné pivo.");
+                    System.out.println("Nemáš žádné pivo, které bys mohl darovat.");
                 }
                 if (interakce.odmitnoutZebrani()) {
                     nepratele.add(npc);
                 }
                 return;
             }
-            System.out.println("Neplatná volba.");
+            System.out.println("Tomuto nerozumím. Zadej prijmout nebo odmitnout.");
         }
     }
 
     private void obchodovani(NPC npc, ArrayList<NPC> nepratele) {
         Interakce interakce = new Interakce(hrac, npc.getTyp());
         while (stav == StavHry.PROBIHA) {
-            System.out.println(npc.getJmeno() + " nabízí obchod: jedno pivo za jeden vrhací nůž.");
-            System.out.println("prijmout, ukrast, odejit");
+            System.out.println(npc.getJmeno() + " ti nabízí vrhací nůž výměnou za jedno pivo.");
+            System.out.println("Zvol: prijmout | ukrast | odejit");
             String volba = nactiVstup();
             if (volba == null) return;
 
@@ -279,15 +327,15 @@ public class HerniLogika {
                 case "prijmout" -> System.out.println(interakce.prijmoutObchod());
                 case "ukrast" -> {
                     if (interakce.pokusOKradez()) {
-                        System.out.println("Krádež se zdařila.");
+                        System.out.println("Krádež se zdařila. Získal jsi vrhací nůž.");
                     } else {
-                        System.out.println("Krádež se nezdařila.");
+                        System.out.println("Krádež se nezdařila. " + npc.getJmeno() + " se brání!");
                         nepratele.add(npc);
                     }
                 }
                 case "odejit" -> System.out.println(interakce.odejit());
                 default -> {
-                    System.out.println("Neplatná volba.");
+                    System.out.println("Tomuto nerozumím. Zadej prijmout, ukrast nebo odejit.");
                     continue;
                 }
             }
@@ -309,16 +357,24 @@ public class HerniLogika {
         prikazySouboje.zaregistruj(new PrikazBezParametru("tah", "Ukončí hráčův tah.", () -> System.out.println(souboj.ukonciTah())));
         pridejNapovedu(prikazySouboje);
 
-        System.out.println("Začátek souboje!");
+        System.out.println("""
+
+                ========================================
+                         ZAČÁTEK SOUBOJE
+                ========================================
+                Nepřátelé ti zastoupili cestu!
+                """);
         while (stav == StavHry.PROBIHA && !souboj.jeSoubojUkoncen()) {
             System.out.println(souboj.vypsatStav());
+            System.out.println("\nTVŮJ TAH");
+            System.out.println("--------");
             System.out.println(prikazySouboje.vypisPrikazy());
-            System.out.println("Příklad útoku: uderit 0 (značka je uvedena u nepřítele).");
+            System.out.println("Cíl útoku zadej podle čísla u nepřítele, například: uderit 0.");
             provedPrikaz(prikazySouboje);
         }
 
         if (stav == StavHry.PROBIHA && hrac.getZdravi() > 0) {
-            System.out.println("Vyhrál jsi souboj.");
+            System.out.println("\nSOUBOJ VYHRÁN | Nepřátelé byli poraženi.");
         }
     }
 }

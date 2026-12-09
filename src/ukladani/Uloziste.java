@@ -38,9 +38,9 @@ public class Uloziste {
 
         try (FileWriter writer = new FileWriter(kamSeUlozilo)) {
             writer.write(json.toString());
-            System.out.println("Uloženo do " + kamSeUlozilo);
+            System.out.println("Pozice byla uložena do souboru " + kamSeUlozilo + ".");
         } catch (IOException e) {
-            System.out.println("Chyba při ukládání: " + e.getMessage());
+            System.out.println("Uložení se nezdařilo: " + e.getMessage());
         }
     }
 
@@ -92,10 +92,10 @@ public class Uloziste {
             hrac.setActualSector(sektor);
             hrac.setInventar(novyInventar);
 
-            System.out.println("Načteno ze " + kamSeUlozilo);
+            System.out.println("Pozice byla načtena ze souboru " + kamSeUlozilo + ".");
             return true;
         } catch (IOException | RuntimeException e) {
-            System.out.println("Chyba při načítání: " + e.getMessage());
+            System.out.println("Načtení pozice se nezdařilo: " + e.getMessage());
             return false;
         }
     }

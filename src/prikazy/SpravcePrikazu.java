@@ -19,20 +19,20 @@ public class SpravcePrikazu {
 
     public void proved(String vstup) {
         if (vstup == null || vstup.isBlank()) {
-            System.out.println("Zadej příkaz.");
+            System.out.println("Zadej příkaz, kterým chceš pokračovat.");
             return;
         }
 
         String[] casti = vstup.trim().split("\\s+");
         IPrikaz prikaz = prikazy.get(casti[0].toLowerCase(Locale.ROOT));
         if (prikaz == null) {
-            System.out.println("Neznámý příkaz. Zkus 'napoveda'.");
+            System.out.println("Tento příkaz neznám. Napiš 'napoveda' a zobrazí se dostupné možnosti.");
             return;
         }
 
         String[] parametry = Arrays.copyOfRange(casti, 1, casti.length);
         if (parametry.length != prikaz.getPocetParametru()) {
-            System.out.println("Použití: " + prikaz.getPouziti());
+            System.out.println("Nesprávné použití. Očekává se: " + prikaz.getPouziti());
             return;
         }
 

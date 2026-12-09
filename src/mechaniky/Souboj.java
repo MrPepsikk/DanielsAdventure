@@ -52,14 +52,15 @@ public class Souboj {
             NPC typek = nepratele.get(cil);
             if(typek.getZdravi() <= 0)
             {
-                return "Tento typek uz je mrtvej";
+                return "Tento protivník už byl poražen.";
             }
             String vrat = "";
             if(typek.getVzdalenost() <= Predmet.KUKRI.getMaxDosah())
             {
-                vrat = "Uderil jsi nepritele " + typek.getZdravi();
+                vrat = "Zasáhl jsi " + typek.getJmeno() + ". Zdraví před zásahem: "
+                        + typek.getZdravi();
                 typek.uberZdravi(Predmet.KUKRI.getSilaUcinku());
-                vrat = vrat + "->" + typek.getZdravi();
+                vrat += " -> " + typek.getZdravi() + ".";
                 actionPoints = actionPoints - Predmet.KUKRI.getCenaAkce();
 
                 if(actionPoints <= 0 && !jeSoubojUkoncen())
@@ -71,12 +72,12 @@ public class Souboj {
             }
             else
             {
-                return "typek je moc daleko";
+                return typek.getJmeno() + " je mimo dosah kukri.";
             }
         }
         else
         {
-            return "Neuderil jsi nepritele";
+            return "Útok se nezdařil. Zkontroluj cíl, dosah a akční body.";
         }
         //osetrit
 
@@ -93,7 +94,7 @@ public class Souboj {
     public String vrhnout(int cil)
     {
 
-        String vrat = "Nevrhl jsi nuz";
+        String vrat = "Vrhací nůž se nepodařilo použít. Zkontroluj cíl, zásoby a akční body.";
 
         if(hrac.pocetPredmetu(Predmet.VRHACI_NUZ) > 0 && actionPoints >= Predmet.VRHACI_NUZ.getCenaAkce() && cil >= 0 && cil < nepratele.size() )
         {
@@ -102,16 +103,17 @@ public class Souboj {
 
             if(typek.getZdravi() <= 0)
             {
-                return "Tento typek uz je mrtvej";
+                return "Tento protivník už byl poražen.";
             }
 
 
                 if(typek.getVzdalenost() <= Predmet.VRHACI_NUZ.getMaxDosah())
                 {
-                    vrat = "Zasahl jsi nepritele " + typek.getZdravi();
+                    vrat = "Zasáhl jsi " + typek.getJmeno() + ". Zdraví před zásahem: "
+                            + typek.getZdravi();
                     typek.uberZdravi(Predmet.VRHACI_NUZ.getSilaUcinku());
                     hrac.odeberPredmet(Predmet.VRHACI_NUZ,1);
-                    vrat += "->" + typek.getZdravi();
+                    vrat += " -> " + typek.getZdravi() + ".";
                     actionPoints = actionPoints - Predmet.VRHACI_NUZ.getCenaAkce();
 
                     if(actionPoints <= 0 && !jeSoubojUkoncen())
@@ -124,7 +126,7 @@ public class Souboj {
             }
                 else
                 {
-                    vrat = "Nepritel je moc daleko";
+                    vrat = typek.getJmeno() + " je mimo dosah.";
                 }
 
         }
@@ -134,17 +136,17 @@ public class Souboj {
 
     public String ukonciTah()
     {
-        String vrat = "Tah nepratel:\n";
+        String vrat = "\nTAH NEPŘÁTEL\n------------\n";
         for(NPC enemy : nepratele)
         {
             if (enemy.getZdravi() > 0)
             {
-                vrat += enemy.getJmeno() + " | Zdravi hrace: " + hrac.getZdravi();
+                vrat += enemy.getJmeno() + " útočí. Zdraví Daniela: " + hrac.getZdravi();
                 enemy.udelejTah(hrac);
-                vrat += "->" + hrac.getZdravi() + "\n";
+                vrat += " -> " + hrac.getZdravi() + "\n";
             }
         }
-        vrat += "Zacina tvuj tah";
+        vrat += "Nepřátelský tah skončil. Začíná tvůj tah.";
         actionPoints = 3;
         return vrat;
     }
@@ -153,11 +155,14 @@ public class Souboj {
     public String vypsatStav()
     {
         String vratitString = "";
-        vratitString += "postavy.Hrac: " + hrac.getJmeno() + " | Zdravi: " + hrac.getZdravi() + " | AP: " + actionPoints + "\n";
+        vratitString = "STAV SOUBOJE\n------------\n";
+        vratitString += hrac.getJmeno() + " | Zdraví: " + hrac.getZdravi() + "/"
+                + hrac.getMaximalniZdravi() + " | Akční body: " + actionPoints + "\n";
         for (int i = 0; i < nepratele.size(); i++) {
             NPC enemy = nepratele.get(i);
             if (enemy.getZdravi() > 0) {
-                vratitString += i + ": " + enemy.getJmeno() + " (HP: " + enemy.getZdravi() + ", vzdalenost: " + enemy.getVzdalenost() + ")\n";
+                vratitString += i + ": " + enemy.getJmeno() + " (zdraví: "
+                        + enemy.getZdravi() + ", vzdálenost: " + enemy.getVzdalenost() + ")\n";
             }
         }
         return vratitString;
@@ -166,17 +171,17 @@ public class Souboj {
 
     public String bum()
     {
-        String vrat = "Nepouzil jsi bombu";
+        String vrat = "Bombu se nepodařilo použít. Zkontroluj zásoby a akční body.";
         if (hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA) > 0 && actionPoints >= Predmet.TRUBKOVA_BOMBA.getCenaAkce())
         {
-            vrat = "Hodil jsi bombu\n";
+            vrat = "Hodil jsi trubkovou bombu!\n";
             for (NPC enemy : nepratele)
             {
                 if (enemy.getZdravi() > 0 && enemy.getVzdalenost() <= Predmet.TRUBKOVA_BOMBA.getMaxDosah())
                 {
-                    vrat += enemy.getJmeno() + ": " + enemy.getZdravi();
+                    vrat += enemy.getJmeno() + " | zdraví před výbuchem: " + enemy.getZdravi();
                     enemy.uberZdravi(Predmet.TRUBKOVA_BOMBA.getSilaUcinku());
-                    vrat += "->" + enemy.getZdravi() + "\n";
+                    vrat += " -> " + enemy.getZdravi() + "\n";
                 }
             }
             hrac.odeberPredmet(Predmet.TRUBKOVA_BOMBA, 1);
@@ -193,15 +198,15 @@ public class Souboj {
     {
         if (hrac.getZdravi() >= hrac.getMaximalniZdravi())
         {
-            return "Jsi zdravy jako rybka, je zbytecne se lecit";
+            return "Máš plné zdraví. Pivo si nech na později.";
         }
 
-        String vrat = "Nemas zadne pivo";
+        String vrat = "Nemáš žádné pivo.";
         if (hrac.pocetPredmetu(Predmet.PIVO) > 0) {
 
-            vrat = "Vypil jsi pivo. Zdravi: " + hrac.getZdravi();
+            vrat = "Vypil jsi pivo. Zdraví před léčením: " + hrac.getZdravi();
             hrac.priberZdravi(Predmet.PIVO.getSilaUcinku()); // uprav podle sve metody na Hracovi
-            vrat += "->" + hrac.getZdravi();
+            vrat += " -> " + hrac.getZdravi() + ".";
             hrac.odeberPredmet(Predmet.PIVO, 1);
         }
 
@@ -211,11 +216,11 @@ public class Souboj {
 
     public String posilit()
     {
-        String vrat = "Nemas zadnou lysohlavku";
+        String vrat = "Nemáš žádnou lysohlávku.";
         if (hrac.pocetPredmetu(Predmet.LYSOHLAVKA) > 0) {
-            vrat = "Pouzil jsi lysohlavku. AP: " + actionPoints;
+            vrat = "Použil jsi lysohlávku. Akční body: " + actionPoints;
         actionPoints += Predmet.LYSOHLAVKA.getSilaUcinku(); // uprav podle toho, kolik AP ma pridat
-            vrat += "->" + actionPoints;
+            vrat += " -> " + actionPoints + ".";
         hrac.odeberPredmet(Predmet.LYSOHLAVKA, 1);
     }
         return vrat;
@@ -226,18 +231,18 @@ public class Souboj {
     {
         if (actionPoints <= 0)
         {
-            return "Nemas dostatek AP";
+            return "Nemáš dostatek akčních bodů.";
         }
         actionPoints--;
 
         if(Math.random() < 0.5)
         {
             actionPoints = 3;
-            return "Uskocil jsi pred nepritelem.";
+            return "Úspěšně ses vyhnul útoku.";
         }
         else
         {
-            return "Nepodarilo se ti uskocit. " + ukonciTah();
+            return "Vyhnutí se nezdařilo.\n" + ukonciTah();
         }
     }
 

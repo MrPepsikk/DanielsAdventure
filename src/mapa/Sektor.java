@@ -23,7 +23,7 @@ public class Sektor {
       {
           if (predmety.get(obj) > 0)
           {
-              vrat += "Sebral jsi: " + obj + " | Pocet: " + predmety.get(obj) + "\n";
+              vrat += "Nalezeno: " + obj.getNazev() + " × " + predmety.get(obj) + "\n";
               hrac.pridejPredmet(obj,predmety.get(obj));
               predmety.put(obj,0);
 
@@ -32,7 +32,7 @@ public class Sektor {
       }
        if (vrat.isEmpty())
        {
-           vrat = "V sektoru nejsou zadne predmety.";
+           vrat = "V tomto sektoru už nic dalšího nenajdeš.";
        }
        return vrat;
    }
