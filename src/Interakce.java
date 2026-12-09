@@ -1,7 +1,7 @@
 public class Interakce {
     //tady bude ta interakce s bezdomovcem/obchod jsem linej
-    Hrac hrac;
-    boolean obchodnik;
+    private Hrac hrac;
+    private boolean obchodnik;
 
     //pokud volani nepovolene funkce tak throw error?
 

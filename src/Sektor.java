@@ -18,9 +18,11 @@ public class Sektor {
           if (predmety.get(obj) > 0)
           {
               vrat += "Sebral jsi: " + obj + " | Pocet: " + predmety.get(obj) + "\n";
+              hrac.pridejPredmet(obj,predmety.get(obj));
+              predmety.put(obj,0);
+
           }
-         hrac.pridejPredmet(obj,predmety.get(obj));
-         predmety.put(obj,0);
+
       }
        if (vrat.isEmpty())
        {

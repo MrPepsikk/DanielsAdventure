@@ -4,10 +4,11 @@ import java.util.Scanner;
 
 public class HerniLogika {
     //Tady toho bude hodne, obvious
-    Hrac hrac;
-    ArrayList<Lokace> lokace;
-    Scanner scanner;
-    boolean vyhra = false;
+   private Hrac hrac;
+    private ArrayList<Lokace> lokace;
+    private Scanner scanner;
+    private boolean vyhra = false;
+
 
 
     public HerniLogika(Hrac hrac, ArrayList<Lokace> lokace, Scanner scanner) {
@@ -190,7 +191,7 @@ public class HerniLogika {
 
                 Interakce interakce = new Interakce(hrac, true);
 
-                System.out.println("Nabízí obchod: prijmout, ukrast, odejit");
+                System.out.println("Momád nabízí obchod. Dá ti vrhací nuz, pokud ty mu dáš pivo: prijmout, ukrast, odejit");
 
                 switch (scanner.nextLine()) {
                     case "prijmout":

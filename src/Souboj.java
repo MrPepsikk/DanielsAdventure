@@ -39,19 +39,23 @@ public class Souboj {
     {
 
         //asi nejak resit mrtvy, jako zdravi nejde do minus ale nema to moc pointu hazet do mrtvych. Pak az predavame stav tak by jsme to meli brat jako kdyby hrac dal spatne jmeno, a v stavu bitvy nevypisovat mrtveho enemaka
-        if(actionPoints > 0 && cil >= 0 && cil < nepratele.size())
+        if(actionPoints >= Predmet.KUKRI.getCenaAkce() && cil >= 0 && cil < nepratele.size())
         {
             //osetrit
             NPC typek = nepratele.get(cil);
+            if(typek.getZdravi() <= 0)
+            {
+                return "Tento typek uz je mrtvej";
+            }
             String vrat = "";
-            if(typek.getVzdalenost() <= 15)
+            if(typek.getVzdalenost() <= Predmet.KUKRI.getMaxDosah())
             {
                 vrat = "Uderil jsi nepritele " + typek.getZdravi();
-                typek.uberZdravi(20);
+                typek.uberZdravi(Predmet.KUKRI.getSilaUcinku());
                 vrat = vrat + "->" + typek.getZdravi();
-                actionPoints--;
+                actionPoints = actionPoints - Predmet.KUKRI.getCenaAkce();
 
-                if(actionPoints <= 0)
+                if(actionPoints <= 0 && !jeSoubojUkoncen())
                 {
                     vrat += "\n" + ukonciTah();
                 }
@@ -83,18 +87,27 @@ public class Souboj {
     {
 
         String vrat = "Nevrhl jsi nuz";
-        if(hrac.pocetPredmetu(Predmet.VRHACI_NUZ) > 0 && actionPoints > 0 && cil >= 0 && cil < nepratele.size() )
+
+        if(hrac.pocetPredmetu(Predmet.VRHACI_NUZ) > 0 && actionPoints >= Predmet.VRHACI_NUZ.getCenaAkce() && cil >= 0 && cil < nepratele.size() )
         {
 
                 NPC typek = nepratele.get(cil);
-                if(typek.getVzdalenost() <= 15)
+
+            if(typek.getZdravi() <= 0)
+            {
+                return "Tento typek uz je mrtvej";
+            }
+
+
+                if(typek.getVzdalenost() <= Predmet.VRHACI_NUZ.getMaxDosah())
                 {
                     vrat = "Zasahl jsi nepritele " + typek.getZdravi();
-                    typek.uberZdravi(20);
+                    typek.uberZdravi(Predmet.VRHACI_NUZ.getSilaUcinku());
+                    hrac.odeberPredmet(Predmet.VRHACI_NUZ,1);
                     vrat += "->" + typek.getZdravi();
-                    actionPoints--;
+                    actionPoints = actionPoints - Predmet.VRHACI_NUZ.getCenaAkce();
 
-                    if(actionPoints <= 0)
+                    if(actionPoints <= 0 && !jeSoubojUkoncen())
                     {
                         vrat += "\n" + ukonciTah();
                     }
@@ -106,7 +119,7 @@ public class Souboj {
                 {
                     vrat = "Nepritel je moc daleko";
                 }
-            hrac.odeberPredmet(Predmet.VRHACI_NUZ,1);
+
         }
         return vrat;
     }
@@ -147,21 +160,21 @@ public class Souboj {
     String bum()
     {
         String vrat = "Nepouzil jsi bombu";
-        if (hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA) > 0 && actionPoints > 0)
+        if (hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA) > 0 && actionPoints >= Predmet.TRUBKOVA_BOMBA.getCenaAkce())
         {
             vrat = "Hodil jsi bombu\n";
             for (NPC enemy : nepratele)
             {
-                if (enemy.getZdravi() > 0 && enemy.getVzdalenost() <= 15)
+                if (enemy.getZdravi() > 0 && enemy.getVzdalenost() <= Predmet.TRUBKOVA_BOMBA.getMaxDosah())
                 {
                     vrat += enemy.getJmeno() + ": " + enemy.getZdravi();
-                    enemy.uberZdravi(20);
+                    enemy.uberZdravi(Predmet.TRUBKOVA_BOMBA.getSilaUcinku());
                     vrat += "->" + enemy.getZdravi() + "\n";
                 }
             }
             hrac.odeberPredmet(Predmet.TRUBKOVA_BOMBA, 1);
-            actionPoints--;
-            if (actionPoints <= 0) {
+            actionPoints = actionPoints - Predmet.TRUBKOVA_BOMBA.getCenaAkce();
+            if (actionPoints <= 0 && !jeSoubojUkoncen()) {
                 vrat += "\n" + ukonciTah();
             }
         }
@@ -171,11 +184,16 @@ public class Souboj {
 
     String  vylecit()
     {
+        if (hrac.getZdravi() >= hrac.getMaximalniZdravi())
+        {
+            return "Jsi zdravy jako rybka, je zbytecne se lecit";
+        }
+
         String vrat = "Nemas zadne pivo";
         if (hrac.pocetPredmetu(Predmet.PIVO) > 0) {
 
             vrat = "Vypil jsi pivo. Zdravi: " + hrac.getZdravi();
-            hrac.priberZdravi(10); // uprav podle sve metody na Hracovi
+            hrac.priberZdravi(Predmet.PIVO.getSilaUcinku()); // uprav podle sve metody na Hracovi
             vrat += "->" + hrac.getZdravi();
             hrac.odeberPredmet(Predmet.PIVO, 1);
         }
@@ -189,7 +207,7 @@ public class Souboj {
         String vrat = "Nemas zadnou lysohlavku";
         if (hrac.pocetPredmetu(Predmet.LYSOHLAVKA) > 0) {
             vrat = "Pouzil jsi lysohlavku. AP: " + actionPoints;
-        actionPoints += 2; // uprav podle toho, kolik AP ma pridat
+        actionPoints += Predmet.LYSOHLAVKA.getSilaUcinku(); // uprav podle toho, kolik AP ma pridat
             vrat += "->" + actionPoints;
         hrac.odeberPredmet(Predmet.LYSOHLAVKA, 1);
     }
@@ -199,19 +217,21 @@ public class Souboj {
 
     String vyhnout()
     {
-        String vrat = "Nemas dostatek AP";
-        //50% sance zavolat utok enemaku nebo ne
-        if (actionPoints > 0) {
-            actionPoints--;
-            vrat = "Uspesne ses vyhnul utoku";
-            if (Math.random() >= 0.5) {
-                vrat = "Nepodarilo se ti vyhnout utoku";
-                if (actionPoints <= 0) {
-                    vrat += "\n" + ukonciTah();
-                }
-                }
-            }
-        return vrat;
+        if (actionPoints <= 0)
+        {
+            return "Nemas dostatek AP";
+        }
+        actionPoints--;
+
+        if(Math.random() < 0.5)
+        {
+            actionPoints = 3;
+            return "Uskocil jsi pred nepritelem.";
+        }
+        else
+        {
+            return "Nepodarilo se ti uskocit. " + ukonciTah();
+        }
     }
 
 

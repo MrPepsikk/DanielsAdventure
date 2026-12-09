@@ -40,7 +40,7 @@ public class Hrac extends Postava{
             }
             else
             {
-                inventar.put(vec, 0);
+                inventar.remove(vec);
             }
 
         }
@@ -107,13 +107,13 @@ public class Hrac extends Postava{
 
     void vypijPivo()
     {
-        int pocet_piv = 0;
-        pocet_piv = inventar.get(Predmet.PIVO);
+
+        int pocet_piv = pocetPredmetu(Predmet.PIVO);
 
         if (pocet_piv > 0)
         {
             this.odeberPredmet(Predmet.PIVO,1);
-            this.priberZdravi(30);
+            this.priberZdravi(Predmet.PIVO.getSilaUcinku());
         }
     }
 

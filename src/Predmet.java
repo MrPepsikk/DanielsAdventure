@@ -1,12 +1,12 @@
 public enum Predmet
 {
     //prozatim
-    KUKRI("Kukri", true, false, 35, 1, 2),
-    VRHACI_NUZ("Vrhací nůž", true, true, 25, 8, 1),
-    TRUBKOVA_BOMBA("Trubková bomba", true, true, 80, 6, 3),
-    PIVO("Pivo", false, true, 10, 0, 1),
-    LYSOHLAVKA("Lysohlávka", false, true, 20, 0, 2),
-    POTRAVINY("Potraviny", false, true, 15, 0, 1);
+    KUKRI("Kukri", true, false, 35, 15, 2),
+    VRHACI_NUZ("Vrhací nůž", true, true, 25, 1000, 1),
+    TRUBKOVA_BOMBA("Trubková bomba", true, true, 80, 80, 3),
+    PIVO("Pivo", false, true, 10, 0, 0),
+    LYSOHLAVKA("Lysohlávka", false, true, 20, 0, 0),
+    POTRAVINY("Potraviny", false, true, 15, 0, 0);
 
     private final String nazev;
     private final boolean zbran;
