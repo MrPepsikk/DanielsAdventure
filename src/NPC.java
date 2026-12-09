@@ -1,15 +1,23 @@
+import java.util.Objects;
+
 public class NPC extends Postava{
 
 
+    private final TypNPC typ;
     private int sila;
     private int vzdalenost;
     private int vzdalenostProUtok;
 
-    public NPC(String jmeno, int zdravi, int maximalniZdravi, int sila, int vzdalenost, int vzdalenostProUtok) {
+    public NPC(String jmeno, TypNPC typ, int zdravi, int maximalniZdravi, int sila, int vzdalenost, int vzdalenostProUtok) {
         super(jmeno, zdravi, maximalniZdravi);
+        this.typ = Objects.requireNonNull(typ, "Typ NPC nesmí být null.");
         this.sila = sila;
         this.vzdalenost = vzdalenost;
         this.vzdalenostProUtok = vzdalenostProUtok;
+    }
+
+    public TypNPC getTyp() {
+        return typ;
     }
 
     public int getVzdalenost() {
