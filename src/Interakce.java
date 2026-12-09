@@ -1,25 +1,21 @@
 public class Interakce {
-    private final Hrac hrac;
-    private final TypNPC typ;
+    //tady bude ta interakce s bezdomovcem/obchod jsem linej
+    private Hrac hrac;
+    private boolean obchodnik;
 
-    public Interakce(Hrac hrac, TypNPC typ) {
-        if (typ != TypNPC.OBCHODNIK && typ != TypNPC.ZEBRAK) {
-            throw new IllegalArgumentException("S tímto typem NPC nelze obchodovat ani vyjednávat.");
-        }
+    //pokud volani nepovolene funkce tak throw error?
+
+
+    public Interakce(Hrac hrac, boolean obchodnik) {
         this.hrac = hrac;
-        this.typ = typ;
-    }
 
-    private void overTyp(TypNPC ocekavanyTyp) {
-        if (typ != ocekavanyTyp) {
-            throw new IllegalStateException("Neplatná interakce pro typ NPC: " + typ);
-        }
+        this.obchodnik = obchodnik;
     }
 
     //obchodnik
     String prijmoutObchod()
     {
-        overTyp(TypNPC.OBCHODNIK);
+        //osetrit funkce ze nnei obchodnik
 
         if(hrac.pocetPredmetu(Predmet.PIVO) < 1)
         {
@@ -35,7 +31,6 @@ public class Interakce {
     //obchodnik
     boolean pokusOKradez()
     {
-        overTyp(TypNPC.OBCHODNIK);
         if (Math.random() < 0.5)
         {
             hrac.pridejPredmet(Predmet.VRHACI_NUZ, 1);
@@ -48,14 +43,16 @@ public class Interakce {
     //obchodnik
     String odejit()
     {
-        overTyp(TypNPC.OBCHODNIK);
+        if (!obchodnik)
+            throw new IllegalStateException("Neplatná interakce.");
 
         return "Odešel jsi od obchodníka.";
     }
     //bezdomovec
     String prijmoutZebrani()
     {
-        overTyp(TypNPC.ZEBRAK);
+        if (obchodnik)
+            throw new IllegalStateException("Neplatná interakce.");
 
         if (hrac.pocetPredmetu(Predmet.PIVO) < 1)
             return "Nemáš žádné pivo.";
@@ -68,14 +65,15 @@ public class Interakce {
     //bezdomovec
     boolean odmitnoutZebrani()
     {
-        overTyp(TypNPC.ZEBRAK);
+        if (obchodnik)
+        throw new IllegalStateException("Neplatná interakce.");
 
         return Math.random() < 0.5;
     }
 
     boolean jeObchodnik()
     {
-        return typ == TypNPC.OBCHODNIK;
+        return obchodnik;
     }
 
 }

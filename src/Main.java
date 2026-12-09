@@ -7,49 +7,46 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        // Scanner vlastní Main, menu a hra jej pouze sdílejí.
-        try (Scanner scanner = new Scanner(System.in)) {
-            new Menu(scanner).spust();
-        }
-    }
+        //tady to proste udela hru bruh
+        System.out.println("OOga booga");
 
-    /** Vytvoří vždy nový, nezávislý herní svět. */
-    public static HerniLogika vytvorHru(Scanner scanner) {
+
+        //placeholder vytvorenych lokaci and stuff
         Lokace pozemek = lokace("Danielův pozemek",
                 sektor(Map.of(Predmet.PIVO, 2, Predmet.VRHACI_NUZ, 2)),
-                sektor(Map.of(), new NPC("Výběrčí daní", TypNPC.NEPRATEL, 20, 20, 2, 10, 5)),
+                sektor(Map.of(), new NPC("Výběrčí daní", 20, 20, 2, 10, 5)),
                 sektor(Map.of(Predmet.PIVO, 1)),
                 sektor(Map.of()),
                 sektor(Map.of()));
 
         Lokace les = lokace("Les",
                 sektor(Map.of(Predmet.PIVO, 2, Predmet.LYSOHLAVKA, 1)),
-                sektor(Map.of(), new NPC("Bezdomovec", TypNPC.ZEBRAK, 40, 40, 3, 10, 5)),
-                sektor(Map.of(Predmet.VRHACI_NUZ, 3), new NPC("Nomád", TypNPC.OBCHODNIK, 40, 40, 3, 15, 5)),
-                sektor(Map.of(Predmet.TRUBKOVA_BOMBA, 2), new NPC("Renegát", TypNPC.OBCHODNIK, 60, 60, 4, 20, 15)),
-                sektor(Map.of(Predmet.PIVO, 1), new NPC("Výběrčí daní", TypNPC.NEPRATEL, 20, 20, 2, 10, 5)));
+                sektor(Map.of(), new NPC("Bezdomovec", 40, 40, 3, 10, 5)),
+                sektor(Map.of(Predmet.VRHACI_NUZ, 3), new NPC("Nomád", 40, 40, 3, 15, 5)),
+                sektor(Map.of(Predmet.TRUBKOVA_BOMBA, 2), new NPC("Renegát", 60, 60, 4, 20, 15)),
+                sektor(Map.of(Predmet.PIVO, 1), new NPC("Výběrčí daní", 20, 20, 2, 10, 5)));
 
         Lokace obchod = lokace("Obchod",
                 sektor(Map.of(Predmet.PIVO, 2)),
-                sektor(Map.of(Predmet.VRHACI_NUZ, 3), new NPC("Ochranka", TypNPC.NEPRATEL, 40, 40, 3, 10, 5)),
+                sektor(Map.of(Predmet.VRHACI_NUZ, 3), new NPC("Ochranka", 40, 40, 3, 10, 5)),
                 sektor(Map.of(Predmet.TRUBKOVA_BOMBA, 2)),
-                sektor(Map.of(), new NPC("Manažer", TypNPC.BOSS, 60, 60, 4, 15, 5)),
+                sektor(Map.of(), new NPC("Manažer", 60, 60, 4, 15, 5)),
                 sektor(Map.of(Predmet.POTRAVINY, 1, Predmet.PIVO, 2)));
 
         Lokace tabor = lokace("Vojenský tábor",
                 sektor(Map.of(Predmet.PIVO, 2, Predmet.VRHACI_NUZ, 3)),
-                sektor(Map.of(), new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 15, 15)),
+                sektor(Map.of(), new NPC("Voják", 40, 40, 4, 15, 15)),
                 sektor(Map.of(Predmet.TRUBKOVA_BOMBA, 2)),
                 sektor(Map.of(),
-                        new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 15, 15),
-                        new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 20, 15)),
+                        new NPC("Voják", 40, 40, 4, 15, 15),
+                        new NPC("Voják", 40, 40, 4, 20, 15)),
                 sektor(Map.of(Predmet.PIVO, 2)));
 
         Lokace hustyLes = lokace("Hustý les",
                 sektor(Map.of(Predmet.PIVO, 2, Predmet.LYSOHLAVKA, 2)),
-                sektor(Map.of(), new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 15, 15)),
+                sektor(Map.of(), new NPC("Voják", 40, 40, 4, 15, 15)),
                 sektor(Map.of(Predmet.VRHACI_NUZ, 3, Predmet.TRUBKOVA_BOMBA, 2)),
-                sektor(Map.of(), new NPC("Predátor", TypNPC.BOSS, 100, 100, 5, 20, 15)),
+                sektor(Map.of(), new NPC("Predátor", 100, 100, 5, 20, 15)),
                 sektor(Map.of()));
 
         pozemek.setDalsiLokace(les);
@@ -70,7 +67,8 @@ public class Main {
         Hrac hrac = new Hrac("Daniel", 20, 20,
                 new HashMap<>(Map.of(Predmet.KUKRI, 1)), pozemek, 1);
 
-        return new HerniLogika(hrac, lokace, scanner);
+        HerniLogika hra = new HerniLogika(hrac, lokace, new Scanner(System.in));
+        hra.hra();
     }
 
     static Sektor sektor(Map<Predmet, Integer> predmety, NPC... npcs) {
@@ -83,3 +81,9 @@ public class Main {
 
 
 }
+
+
+
+
+
+
