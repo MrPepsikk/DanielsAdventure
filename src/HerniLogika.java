@@ -196,85 +196,85 @@ public class HerniLogika {
 
     }
 
-    void setkani()
-    {
-
+    void setkani() {
         ArrayList<NPC> npcs = new ArrayList<>();
         ArrayList<NPC> nepratele = new ArrayList<>();
-
         Sektor sektor = hrac.getAcctualLokace().getSektor(hrac.getActualSector() - 1);
         sektor.getNpcs(npcs);
 
         for (NPC npc : npcs) {
-            if (npc.getZdravi() <= 0)
-            {
+            if (npc.getZdravi() <= 0) {
                 continue;
             }
+            System.out.println("Narazil jsi na: " + npc.getJmeno());
 
-            String jmeno = npc.getJmeno();
-            System.out.println("Narazil jsi na: " + jmeno);
-
-            if (jmeno.equalsIgnoreCase("Bezdomovec")) {
-                Interakce interakce = new Interakce(hrac, false);
-                System.out.println("Žádá tě o pivo: prijmout, odmitnout");
-                String volba = nactiVstup();
-                if (volba == null) return;
-                if (volba.equals("prijmout") && hrac.pocetPredmetu(Predmet.PIVO) > 0)
-                {
-                    System.out.println(interakce.prijmoutZebrani());
-                }
-
-                else
-                {
-
-                    if (interakce.odmitnoutZebrani())
-                        nepratele.add(npc);
-                }
-
+            // Jméno slouží pouze k výpisu. O chování rozhoduje enum.
+            switch (npc.getTyp()) {
+                case NEPRATEL, BOSS -> nepratele.add(npc);
+                case ZEBRAK -> zebrani(npc, nepratele);
+                case OBCHODNIK -> obchodovani(npc, nepratele);
             }
-
-            else if (jmeno.equalsIgnoreCase("Nomád")  || jmeno.equalsIgnoreCase("Renegát"))
-
-            {
-
-                Interakce interakce = new Interakce(hrac, true);
-
-                System.out.println("Momád nabízí obchod. Dá ti vrhací nuz, pokud ty mu dáš pivo: prijmout, ukrast, odejit");
-
-                String volba = nactiVstup();
-                if (volba == null) return;
-                switch (volba) {
-                    case "prijmout":
-                        System.out.println(interakce.prijmoutObchod());
-                        break;
-                    case "ukrast":
-                        if (!interakce.pokusOKradez())
-                        {
-                            System.out.println("Kradez se nezdarila.");
-                            nepratele.add(npc);
-                        }
-                        else
-                        {
-                            System.out.println("Krades se zdarila.");
-                        }
-                        break;
-                    case "odejit":
-                        System.out.println(interakce.odejit());
-                        break;
-                }
-
-            }
-            else
-            {
-                nepratele.add(npc);
+            if (stav != StavHry.PROBIHA) {
+                return;
             }
         }
 
-        if (!nepratele.isEmpty())
+        if (!nepratele.isEmpty()) {
             souboj(nepratele);
-
+        }
     }
 
+    private void zebrani(NPC npc, ArrayList<NPC> nepratele) {
+        Interakce interakce = new Interakce(hrac, npc.getTyp());
+        while (stav == StavHry.PROBIHA) {
+            System.out.println(npc.getJmeno() + " tě žádá o pivo: prijmout, odmitnout");
+            String volba = nactiVstup();
+            if (volba == null) return;
+
+            if (volba.equals("prijmout") && hrac.pocetPredmetu(Predmet.PIVO) > 0) {
+                System.out.println(interakce.prijmoutZebrani());
+                return;
+            }
+            if (volba.equals("odmitnout") || volba.equals("prijmout")) {
+                if (volba.equals("prijmout")) {
+                    System.out.println("Nemáš žádné pivo.");
+                }
+                if (interakce.odmitnoutZebrani()) {
+                    nepratele.add(npc);
+                }
+                return;
+            }
+            System.out.println("Neplatná volba.");
+        }
+    }
+
+    private void obchodovani(NPC npc, ArrayList<NPC> nepratele) {
+        Interakce interakce = new Interakce(hrac, npc.getTyp());
+        while (stav == StavHry.PROBIHA) {
+            System.out.println(npc.getJmeno() + " nabízí obchod: jedno pivo za jeden vrhací nůž.");
+            System.out.println("prijmout, ukrast, odejit");
+            String volba = nactiVstup();
+            if (volba == null) return;
+
+            switch (volba) {
+                case "prijmout" -> System.out.println(interakce.prijmoutObchod());
+                case "ukrast" -> {
+                    if (interakce.pokusOKradez()) {
+                        System.out.println("Krádež se zdařila.");
+                    } else {
+                        System.out.println("Krádež se nezdařila.");
+                        nepratele.add(npc);
+                    }
+                }
+                case "odejit" -> System.out.println(interakce.odejit());
+                default -> {
+                    System.out.println("Neplatná volba.");
+                    continue;
+                }
+            }
+            return;
+        }
+    }
 
     void souboj(ArrayList<NPC> nepratele) {
         Souboj souboj = new Souboj(hrac, nepratele, 3);
