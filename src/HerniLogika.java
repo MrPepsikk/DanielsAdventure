@@ -1,119 +1,129 @@
-import javax.swing.*;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class HerniLogika {
-    //Tady toho bude hodne, obvious
-    private Hrac hrac;
-    private ArrayList<Lokace> lokace;
-    private Scanner scanner;
-    private boolean vyhra = false;
-    private Uloziste uloziste = new Uloziste();
+    private final Hrac hrac;
+    private final ArrayList<Lokace> lokace;
+    private final Scanner scanner;
+    private final Uloziste uloziste = new Uloziste();
+    private StavHry stav = StavHry.PROBIHA;
 
-
+    // Každá nabídka má vlastní sadu povolených příkazů.
+    private final SpravcePrikazu hlavniPrikazy = new SpravcePrikazu();
+    private final SpravcePrikazu prikazyInventare = new SpravcePrikazu();
+    private final SpravcePrikazu prikazyAkci = new SpravcePrikazu();
 
     public HerniLogika(Hrac hrac, ArrayList<Lokace> lokace, Scanner scanner) {
         this.hrac = hrac;
         this.lokace = lokace;
         this.scanner = scanner;
+        registrujPrikazy();
     }
 
+    private void registrujPrikazy() {
+        hlavniPrikazy.zaregistruj(new PrikazStatus(hrac));
+        hlavniPrikazy.zaregistruj(new PrikazInventar(this));
+        hlavniPrikazy.zaregistruj(new PrikazAkce(this));
+        hlavniPrikazy.zaregistruj(new PrikazBezParametru("konec", "Ukončí rozehranou hru bez automatického uložení.",
+                () -> stav = StavHry.UKONCENA));
+        pridejNapovedu(hlavniPrikazy);
 
-    void hra()
-    {
+        prikazyInventare.zaregistruj(new PrikazBezParametru("leceni", "Vypije pivo a obnoví zdraví.", this::leceni));
+        pridejNavrat(prikazyInventare);
+        pridejNapovedu(prikazyInventare);
+
+        prikazyAkci.zaregistruj(new PrikazBezParametru("jit_dal", "Postoupí o sektor dál.", () -> pohyb(1)));
+        prikazyAkci.zaregistruj(new PrikazBezParametru("jit_zpet", "Vrátí se o sektor zpět.", () -> pohyb(-1)));
+        prikazyAkci.zaregistruj(new PrikazBezParametru("prozkoumat", "Sebere předměty v sektoru.", this::prozkoumat));
+        prikazyAkci.zaregistruj(new PrikazBezParametru("ulozit", "Uloží hru.", this::ulozitHru));
+        prikazyAkci.zaregistruj(new PrikazBezParametru("nacist", "Načte uloženou pozici.", () -> uloziste.nacti(hrac, lokace)));
+        pridejNavrat(prikazyAkci);
+        pridejNapovedu(prikazyAkci);
+    }
+
+    private void pridejNapovedu(SpravcePrikazu spravce) {
+        spravce.zaregistruj(new PrikazBezParametru("napoveda", "Vypíše příkazy a jejich význam.", spravce::vypisNapovedu));
+    }
+
+    private void pridejNavrat(SpravcePrikazu spravce) {
+        // Podnabídka se po jednom příkazu uzavře, stejně jako v původní hře.
+        spravce.zaregistruj(new PrikazBezParametru("vratit", "Vrátí se do hlavní nabídky příkazů.", () -> {}));
+    }
+
+    // Jeden Scanner pro celou hru. Konec vstupu se nepočítá jako prohra.
+    private String nactiVstup() {
+        if (!scanner.hasNextLine()) {
+            stav = StavHry.UKONCENA;
+            return null;
+        }
+        return scanner.nextLine().trim().toLowerCase(Locale.ROOT);
+    }
+
+    private void provedPrikaz(SpravcePrikazu spravce) {
+        String vstup = nactiVstup();
+        if (vstup != null) {
+            spravce.proved(vstup);
+        }
+    }
+
+    void hra() {
         System.out.println("Doma doslo jidlo vyrazis ven.");
         setkani();
 
-        while (hrac.getZdravi() > 0 && vyhra == false)
-        {
-            System.out.println(("Dostupne cisnosti: status inventar akce"));
-
-
-            switch (scanner.nextLine())
-            {
-                case "status":
-                    System.out.println(hrac.vypisStaus());
-                    break;
-                case "inventar":
-                    inventar();
-                    break;
-                case "akce":
-                    akce();
-                    break;
-                default:
-                    System.out.println("Neznamej prikaz");
-            }
-
+        while (stav == StavHry.PROBIHA && hrac.getZdravi() > 0) {
+            System.out.println("Dostupné činnosti: " + hlavniPrikazy.vypisPrikazy());
+            provedPrikaz(hlavniPrikazy);
         }
-        if(vyhra)
-        {
-            System.out.println("Dostal jsi se domu joooo, super Danieli. Fakt dobra prace.");
 
+        if (stav == StavHry.PROBIHA && hrac.getZdravi() <= 0) {
+            stav = StavHry.PROHRA;
         }
-        else
-        {
-            System.out.println("Rip U dead bruh!!!!!");
+        switch (stav) {
+            case VYHRA -> System.out.println("Dostal jsi se domů. Vyhrál jsi!");
+            case PROHRA -> System.out.println("Daniel zemřel. Prohrál jsi.");
+            case UKONCENA -> System.out.println("Hra byla ukončena.");
+            default -> { }
         }
     }
 
-    void inventar()
-    {
+    void inventar() {
         System.out.println(hrac.vypisInventar());
-        System.out.println("leceni vratit");
+        System.out.println(prikazyInventare.vypisPrikazy());
+        provedPrikaz(prikazyInventare);
+    }
 
-        if(scanner.nextLine().equals("leceni"))
-        {
-            if(hrac.getZdravi() == hrac.getMaximalniZdravi())
-            {
-                System.out.println("Mas max health");
-
-            }
-            else if (hrac.pocetPredmetu(Predmet.PIVO) > 0)
-            {
-                hrac.vypijPivo();
-            }
-            else
-            {
-                System.out.println("Nemas pivo broke boy");
-            }
+    private void leceni() {
+        if (hrac.getZdravi() == hrac.getMaximalniZdravi()) {
+            System.out.println("Už máš plné zdraví.");
+        } else if (hrac.pocetPredmetu(Predmet.PIVO) > 0) {
+            hrac.vypijPivo();
+            System.out.println("Vypil jsi pivo. Zdraví: " + hrac.getZdravi());
+        } else {
+            System.out.println("Nemáš pivo.");
         }
     }
 
-    void akce()
-    {
-        System.out.println("jit_dal, jit_zpet, prozkoumat, ulozit, nacist, vratit");
+    void akce() {
+        System.out.println(prikazyAkci.vypisPrikazy());
+        provedPrikaz(prikazyAkci);
+    }
 
-        switch (scanner.nextLine()) {
-            case "jit_dal":
-                pohyb(1);
-                break;
-            case "jit_zpet":
-                pohyb(-1);
-                break;
-            case "prozkoumat":
-                // Sektory hrace jsou cislovane od 1, ArrayList od 0.
-                System.out.println(hrac.getAcctualLokace().getSektor(hrac.getActualSector() - 1).sebratPredmety(hrac));
-                break;
-            case "ulozit":
-                java.util.HashMap<Predmet, Integer> aktualniInventar = new java.util.HashMap<>();
-                for (Predmet p : Predmet.values()) {
-                    int pocet = hrac.pocetPredmetu(p);
-                    if (pocet > 0) {
-                        aktualniInventar.put(p, pocet);
-                    }
-                }
-                uloziste.uloz(hrac, aktualniInventar);
-                break;
-            case "nacist":
-                uloziste.nacti(hrac, lokace);
-                break;
-            case "vratit":
-                break;
-            default:
-                System.out.println("Neznama akce.");
+    private void prozkoumat() {
+        // Sektory hráče jsou číslované od 1, ArrayList od 0.
+        System.out.println(hrac.getAcctualLokace().getSektor(hrac.getActualSector() - 1).sebratPredmety(hrac));
+    }
+
+    private void ulozitHru() {
+        HashMap<Predmet, Integer> aktualniInventar = new HashMap<>();
+        for (Predmet p : Predmet.values()) {
+            int pocet = hrac.pocetPredmetu(p);
+            if (pocet > 0) {
+                aktualniInventar.put(p, pocet);
+            }
         }
-
-
+        uloziste.uloz(hrac, aktualniInventar);
     }
 
     void pohyb(int smer)
@@ -126,7 +136,7 @@ public class HerniLogika {
                 if (hrac.pocetPredmetu(Predmet.POTRAVINY) > 0) {
                     hrac.setAcctualLokace(lokace.get(0));
                     hrac.setActualSector(1);
-                    vyhra = true;
+                    stav = StavHry.VYHRA;
                 } else {
                     System.out.println("Nemas potraviny.");
                 }
@@ -185,7 +195,9 @@ public class HerniLogika {
             if (jmeno.equalsIgnoreCase("Bezdomovec")) {
                 Interakce interakce = new Interakce(hrac, false);
                 System.out.println("Žádá tě o pivo: prijmout, odmitnout");
-                if (scanner.nextLine().equals("prijmout") && hrac.pocetPredmetu(Predmet.PIVO) > 0)
+                String volba = nactiVstup();
+                if (volba == null) return;
+                if (volba.equals("prijmout") && hrac.pocetPredmetu(Predmet.PIVO) > 0)
                 {
                     System.out.println(interakce.prijmoutZebrani());
                 }
@@ -207,7 +219,9 @@ public class HerniLogika {
 
                 System.out.println("Momád nabízí obchod. Dá ti vrhací nuz, pokud ty mu dáš pivo: prijmout, ukrast, odejit");
 
-                switch (scanner.nextLine()) {
+                String volba = nactiVstup();
+                if (volba == null) return;
+                switch (volba) {
                     case "prijmout":
                         System.out.println(interakce.prijmoutObchod());
                         break;
@@ -239,55 +253,31 @@ public class HerniLogika {
 
     }
 
-    void souboj(ArrayList<NPC> nepratele)
-    {
 
+    void souboj(ArrayList<NPC> nepratele) {
         Souboj souboj = new Souboj(hrac, nepratele, 3);
-        System.out.println("Zacatek souboje!!! Byl jsi prepaden");
-        while (!souboj.jeSoubojUkoncen()) {
+        SpravcePrikazu prikazySouboje = new SpravcePrikazu();
+        prikazySouboje.zaregistruj(new PrikazSCilem("uderit", "Útok kukri na zvoleného nepřítele.",
+                cil -> System.out.println(souboj.uderit(cil))));
+        prikazySouboje.zaregistruj(new PrikazSCilem("vrhnout", "Vrhnutí nože na zvoleného nepřítele.",
+                cil -> System.out.println(souboj.vrhnout(cil))));
+        prikazySouboje.zaregistruj(new PrikazBezParametru("bum", "Použije bombu.", () -> System.out.println(souboj.bum())));
+        prikazySouboje.zaregistruj(new PrikazBezParametru("vylecit", "Vypije pivo.", () -> System.out.println(souboj.vylecit())));
+        prikazySouboje.zaregistruj(new PrikazBezParametru("posilit", "Přidá akční body.", () -> System.out.println(souboj.posilit())));
+        prikazySouboje.zaregistruj(new PrikazBezParametru("vyhnout", "Pokus o vyhnutí se útokům.", () -> System.out.println(souboj.vyhnout())));
+        prikazySouboje.zaregistruj(new PrikazBezParametru("tah", "Ukončí hráčův tah.", () -> System.out.println(souboj.ukonciTah())));
+        pridejNapovedu(prikazySouboje);
 
+        System.out.println("Začátek souboje!");
+        while (stav == StavHry.PROBIHA && !souboj.jeSoubojUkoncen()) {
             System.out.println(souboj.vypsatStav());
-            System.out.println("uderit, vrhnout, bum, vylecit, posilit, vyhnout, tah");
-            System.out.println("Syntax: uderit 3       (timto uderite enemy cislo 3)");
-            System.out.println("Syntax: vylecit spotrebuje pivo, posilit houbu");
-            String[] prikaz = scanner.nextLine().trim().split("\\s+"); //fuj
-
-            try {
-                switch (prikaz[0]) {
-                    case "uderit":
-                        System.out.println(souboj.uderit(Integer.parseInt(prikaz[1])));
-                        break;
-                    case "vrhnout":
-                        System.out.println(souboj.vrhnout(Integer.parseInt(prikaz[1])));
-                        break;
-                    case "bum":
-                        System.out.println(souboj.bum());
-                        break;
-                    case "vylecit":
-                        System.out.println(souboj.vylecit());
-                        break;
-                    case "posilit":
-                        System.out.println(souboj.posilit());
-                        break;
-                    case "vyhnout":
-                        System.out.println(souboj.vyhnout());
-                        break;
-                    case "tah":
-                        System.out.println(souboj.ukonciTah());
-                        break;
-                    default:
-                        System.out.println("Neznamy přikaz.");
-                }
-            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
-                System.out.println("Neplatny prikaz.");
-            }
+            System.out.println(prikazySouboje.vypisPrikazy());
+            System.out.println("Příklad útoku: uderit 0 (značka je uvedena u nepřítele).");
+            provedPrikaz(prikazySouboje);
         }
 
-        if (hrac.getZdravi() > 0)
-            System.out.println("Vyhral jsi souboj.");
+        if (stav == StavHry.PROBIHA && hrac.getZdravi() > 0) {
+            System.out.println("Vyhrál jsi souboj.");
+        }
     }
-
-
-    }
-
-
+}
