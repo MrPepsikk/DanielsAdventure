@@ -1,1 +1,5 @@
-Členi týmu: Pavel Zenáhlík, David Topol, Jakub Hušek, Vojtěch Vízner
+Členi týmu:
+Pavel Zenáhlík - ZenytPablo
+David Topol - MrPepsikk
+Jakub Hušek - zero-devv
+Vojtěch Vízner - Vojta536
