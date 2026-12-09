@@ -3,6 +3,7 @@ package postavy;
 import mapa.Lokace;
 import predmety.Predmet;
 import java.util.HashMap;
+import java.util.stream.Collectors;
 
 public class Hrac extends Postava {
 
