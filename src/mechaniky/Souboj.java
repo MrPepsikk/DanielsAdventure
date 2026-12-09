@@ -2,9 +2,7 @@ package mechaniky;
 
 import postavy.Hrac;
 import predmety.Predmet;
-
 import postavy.NPC;
-
 import java.util.ArrayList;
 
 public class Souboj {
@@ -19,28 +17,13 @@ public class Souboj {
         this.actionPoints = actionPoints;
     }
 
-   //musim nejak vypisovat status toho co se stalo. Treba udelat promenou status String? A tam budou funkce zapisovat?
-
-
-    public boolean jeSoubojUkoncen()
-    {
-        if (hrac.getZdravi() <= 0)
-        {
-            return true;
-        }
-
-        for (NPC enemy : nepratele)
-        {
-            if(enemy.getZdravi() > 0)
-            {
-                return false;
-            }
-        }
-
-        return true;
-
+    public boolean jeSoubojUkoncen() {
+        // Souboj končí, pokud hráč zemřel
+        // nebo již neexistuje žádný živý nepřítel.
+        return hrac.getZdravi() <= 0
+                || nepratele.stream()
+                .noneMatch(enemy -> enemy.getZdravi() > 0);
     }
-
 
     public String uderit(int cil)
     {
@@ -48,13 +31,15 @@ public class Souboj {
         //asi nejak resit mrtvy, jako zdravi nejde do minus ale nema to moc pointu hazet do mrtvych. Pak az predavame stav tak by jsme to meli brat jako kdyby hrac dal spatne jmeno, a v stavu bitvy nevypisovat mrtveho enemaka
         if(actionPoints >= Predmet.KUKRI.getCenaAkce() && cil >= 0 && cil < nepratele.size())
         {
-            //osetrit
             NPC typek = nepratele.get(cil);
+
             if(typek.getZdravi() <= 0)
             {
                 return "Tento protivník už byl poražen.";
             }
+
             String vrat = "";
+
             if(typek.getVzdalenost() <= Predmet.KUKRI.getMaxDosah())
             {
                 vrat = "Zasáhl jsi " + typek.getJmeno() + ". Zdraví před zásahem: "
@@ -79,60 +64,42 @@ public class Souboj {
         {
             return "Útok se nezdařil. Zkontroluj cíl, dosah a akční body.";
         }
-        //osetrit
-
-
-
-
     }
-
-
-
-
-
 
     public String vrhnout(int cil)
     {
-
         String vrat = "Vrhací nůž se nepodařilo použít. Zkontroluj cíl, zásoby a akční body.";
 
         if(hrac.pocetPredmetu(Predmet.VRHACI_NUZ) > 0 && actionPoints >= Predmet.VRHACI_NUZ.getCenaAkce() && cil >= 0 && cil < nepratele.size() )
         {
 
-                NPC typek = nepratele.get(cil);
+            NPC typek = nepratele.get(cil);
 
             if(typek.getZdravi() <= 0)
             {
                 return "Tento protivník už byl poražen.";
             }
 
+            if(typek.getVzdalenost() <= Predmet.VRHACI_NUZ.getMaxDosah()) {
+                vrat = "Zasáhl jsi " + typek.getJmeno() + ". Zdraví před zásahem: "
+                        + typek.getZdravi();
+                typek.uberZdravi(Predmet.VRHACI_NUZ.getSilaUcinku());
+                hrac.odeberPredmet(Predmet.VRHACI_NUZ,1);
+                vrat += " -> " + typek.getZdravi() + ".";
+                actionPoints = actionPoints - Predmet.VRHACI_NUZ.getCenaAkce();
 
-                if(typek.getVzdalenost() <= Predmet.VRHACI_NUZ.getMaxDosah())
+                if(actionPoints <= 0 && !jeSoubojUkoncen())
                 {
-                    vrat = "Zasáhl jsi " + typek.getJmeno() + ". Zdraví před zásahem: "
-                            + typek.getZdravi();
-                    typek.uberZdravi(Predmet.VRHACI_NUZ.getSilaUcinku());
-                    hrac.odeberPredmet(Predmet.VRHACI_NUZ,1);
-                    vrat += " -> " + typek.getZdravi() + ".";
-                    actionPoints = actionPoints - Predmet.VRHACI_NUZ.getCenaAkce();
-
-                    if(actionPoints <= 0 && !jeSoubojUkoncen())
-                    {
-                        vrat += "\n" + ukonciTah();
-                    }
-
-
-
-            }
-                else
-                {
-                    vrat = typek.getJmeno() + " je mimo dosah.";
+                    vrat += "\n" + ukonciTah();
                 }
+            } else {
+                vrat = typek.getJmeno() + " je mimo dosah.";
+            }
 
         }
+
         return vrat;
     }
-
 
     public String ukonciTah()
     {
@@ -151,7 +118,6 @@ public class Souboj {
         return vrat;
     }
 
-
     public String vypsatStav()
     {
         String vratitString = "";
@@ -167,7 +133,6 @@ public class Souboj {
         }
         return vratitString;
     }
-
 
     public String bum()
     {
@@ -192,7 +157,6 @@ public class Souboj {
         }
         return vrat;
     }
-
 
     public String  vylecit()
     {

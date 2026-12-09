@@ -1,9 +1,7 @@
 package postavy;
 
 import mapa.Lokace;
-
 import predmety.Predmet;
-
 import java.util.HashMap;
 
 public class Hrac extends Postava {
@@ -66,25 +64,22 @@ public class Hrac extends Postava {
         }
     }
 
-
-    //prozatim, mozna predelat na vraceni stringu idk.
-    public String vypisInventar()
-    {
-        if(inventar.isEmpty() || inventar == null)
-        {
+    public String vypisInventar() {
+        if (inventar == null || inventar.isEmpty()) {
             return "Tvůj inventář je prázdný.";
         }
 
-        String vratitText = "";
-        for (Predmet obj : inventar.keySet())
-        {
-            int pocet = inventar.get(obj);
-            vratitText += obj.getNazev() + " × " + pocet + "\n";
+        // Vyfiltruje předměty s kladným počtem,
+        // převede je na text a spojí do jednoho řetězce.
+        String vypis = inventar.entrySet().stream()
+                .filter(entry -> entry.getValue() > 0)
+                .map(entry -> entry.getKey().getNazev()
+                        + " × " + entry.getValue() + "\n")
+                .collect(Collectors.joining());
 
-        }
-        return vratitText;
-
-
+        return vypis.isEmpty()
+                ? "Tvůj inventář je prázdný."
+                : vypis;
     }
 
     public Lokace getAcctualLokace() {

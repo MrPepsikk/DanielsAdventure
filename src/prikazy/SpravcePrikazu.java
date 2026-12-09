@@ -36,7 +36,7 @@ public class SpravcePrikazu {
             return;
         }
 
-        // Polymorfismus: správce neřeší, který konkrétní příkaz vykonává.
+        // správce neřeší, který konkrétní příkaz vykonává.
         prikaz.proved(parametry);
     }
 
