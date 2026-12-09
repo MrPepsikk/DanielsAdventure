@@ -4,10 +4,11 @@ import java.util.Scanner;
 
 public class HerniLogika {
     //Tady toho bude hodne, obvious
-   private Hrac hrac;
+    private Hrac hrac;
     private ArrayList<Lokace> lokace;
     private Scanner scanner;
     private boolean vyhra = false;
+    private Uloziste uloziste = new Uloziste();
 
 
 
@@ -80,7 +81,7 @@ public class HerniLogika {
 
     void akce()
     {
-        System.out.println("jit_dal, jit_zpet, prozkoumat, vratit");
+        System.out.println("jit_dal, jit_zpet, prozkoumat, ulozit, nacist, vratit");
 
         switch (scanner.nextLine()) {
             case "jit_dal":
@@ -92,6 +93,19 @@ public class HerniLogika {
             case "prozkoumat":
                 // Sektory hrace jsou cislovane od 1, ArrayList od 0.
                 System.out.println(hrac.getAcctualLokace().getSektor(hrac.getActualSector() - 1).sebratPredmety(hrac));
+                break;
+            case "ulozit":
+                java.util.HashMap<Predmet, Integer> aktualniInventar = new java.util.HashMap<>();
+                for (Predmet p : Predmet.values()) {
+                    int pocet = hrac.pocetPredmetu(p);
+                    if (pocet > 0) {
+                        aktualniInventar.put(p, pocet);
+                    }
+                }
+                uloziste.uloz(hrac, aktualniInventar);
+                break;
+            case "nacist":
+                uloziste.nacti(hrac, lokace);
                 break;
             case "vratit":
                 break;

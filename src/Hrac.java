@@ -97,6 +97,10 @@ public class Hrac extends Postava{
         this.actualSector = actualSector;
     }
 
+    public void setInventar(HashMap<Predmet, Integer> inventar) {
+        this.inventar = inventar;
+    }
+
     //tostejny
     String vypisStaus()
     {
