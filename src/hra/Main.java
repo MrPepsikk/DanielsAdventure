@@ -8,12 +8,7 @@ import postavy.TypNPC;
 import predmety.Predmet;
 import ui.Menu;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Scanner;
-
-import java.util.List;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -90,6 +85,5 @@ public class Main {
     static Lokace lokace(String nazev, Sektor... sektory) {
         return new Lokace(nazev, new ArrayList<>(List.of(sektory)));
     }
-
 
 }
