@@ -185,7 +185,13 @@ public class HerniLogika {
             if (jmeno.equalsIgnoreCase("Bezdomovec")) {
                 Interakce interakce = new Interakce(hrac, false);
                 System.out.println("Žádá tě o pivo: prijmout, odmitnout");
+<<<<<<< HEAD
                 if (scanner.nextLine().equals("prijmout") && hrac.pocetPredmetu(Predmet.PIVO) > 0)
+=======
+                String volba = nactiVstup();
+                if (volba == null) return;
+                if (volba.equals("prijmout") && hrac.pocetPredmetu(Predmet.PIVO) > 0)
+>>>>>>> parent of aa57b58 (refactor: replace name-based logic with enum types)
                 {
                     System.out.println(interakce.prijmoutZebrani());
                 }
@@ -207,7 +213,13 @@ public class HerniLogika {
 
                 System.out.println("Momád nabízí obchod. Dá ti vrhací nuz, pokud ty mu dáš pivo: prijmout, ukrast, odejit");
 
+<<<<<<< HEAD
                 switch (scanner.nextLine()) {
+=======
+                String volba = nactiVstup();
+                if (volba == null) return;
+                switch (volba) {
+>>>>>>> parent of aa57b58 (refactor: replace name-based logic with enum types)
                     case "prijmout":
                         System.out.println(interakce.prijmoutObchod());
                         break;
@@ -239,9 +251,14 @@ public class HerniLogika {
 
     }
 
+<<<<<<< HEAD
     void souboj(ArrayList<NPC> nepratele)
     {
 
+=======
+
+    void souboj(ArrayList<NPC> nepratele) {
+>>>>>>> parent of aa57b58 (refactor: replace name-based logic with enum types)
         Souboj souboj = new Souboj(hrac, nepratele, 3);
         System.out.println("Zacatek souboje!!! Byl jsi prepaden");
         while (!souboj.jeSoubojUkoncen()) {
