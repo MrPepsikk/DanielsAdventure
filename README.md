@@ -1,19 +1,5 @@
 # Danielovo dobrodružství
 
-Textová adventura v Javě.
+Autoři: Pavel Zenáhlík, David Topol, Jakub Hušek a Vojtěch Vízner.
 
-Tým: Pavel Zenáhlík, David Topol, Jakub Hušek, Vojtěch Vízner
-
-Požadavky: JDK 17+ a Maven.
-
-Spuštění:
-
-```bash
-mvn exec:java
-```
-
-Testy:
-
-```bash
-mvn test
-```
+Testy spustíš příkazem `mvn test`.
