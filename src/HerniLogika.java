@@ -186,7 +186,13 @@ public class HerniLogika {
                 Interakce interakce = new Interakce(hrac, false);
                 System.out.println("Žádá tě o pivo: prijmout, odmitnout");
 <<<<<<< HEAD
+<<<<<<< HEAD
                 if (scanner.nextLine().equals("prijmout") && hrac.pocetPredmetu(Predmet.PIVO) > 0)
+=======
+                String volba = nactiVstup();
+                if (volba == null) return;
+                if (volba.equals("prijmout") && hrac.pocetPredmetu(Predmet.PIVO) > 0)
+>>>>>>> parent of aa57b58 (refactor: replace name-based logic with enum types)
 =======
                 String volba = nactiVstup();
                 if (volba == null) return;
@@ -214,7 +220,13 @@ public class HerniLogika {
                 System.out.println("Momád nabízí obchod. Dá ti vrhací nuz, pokud ty mu dáš pivo: prijmout, ukrast, odejit");
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                 switch (scanner.nextLine()) {
+=======
+                String volba = nactiVstup();
+                if (volba == null) return;
+                switch (volba) {
+>>>>>>> parent of aa57b58 (refactor: replace name-based logic with enum types)
 =======
                 String volba = nactiVstup();
                 if (volba == null) return;
@@ -252,10 +264,13 @@ public class HerniLogika {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     void souboj(ArrayList<NPC> nepratele)
     {
 
 =======
+=======
+>>>>>>> parent of aa57b58 (refactor: replace name-based logic with enum types)
 
     void souboj(ArrayList<NPC> nepratele) {
 >>>>>>> parent of aa57b58 (refactor: replace name-based logic with enum types)
