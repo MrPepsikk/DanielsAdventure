@@ -1,9 +1,13 @@
 package postavy;
 
-/** Typ určuje chování postavy.NPC při setkání, nezávisle na zobrazovaném jménu. */
+/**
+ * Typ určuje chování NPC při setkání a během souboje.
+ */
 public enum TypNPC {
     NEPRATEL,
     OBCHODNIK,
     ZEBRAK,
-    BOSS
+    BOSS,
+    VOJAK,
+    RENEGAT
 }

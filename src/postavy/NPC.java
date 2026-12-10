@@ -1,9 +1,9 @@
 package postavy;
 
 import java.util.Objects;
+import predmety.Predmet;
 
 public class NPC extends Postava {
-
 
     private final TypNPC typ;
     private int sila;
@@ -26,31 +26,40 @@ public class NPC extends Postava {
         return vzdalenost;
     }
 
-    //logika toho jak se ma hejbnout, pripadne damage hrace
-    public void udelejTah(Hrac hrac)
-    {
-        if(this.getZdravi() > 0)
-        {
-
-            if(vzdalenost > vzdalenostProUtok)
-            {
-                if(vzdalenost - 5 > 0)
-                {
-                    vzdalenost = vzdalenost - 5;
-                }
-                else
-                {
-                    vzdalenost = 0;
-                }
-            }
-            else
-            {
-                hrac.uberZdravi(sila);
-                vzdalenost = 20; //jakoze skoci zpatky aby hrac mel cas zautocit, nevim presne jak je ten fight myslenej
-            }
-
+    /**
+     * Provede tah NPC během souboje.
+     *
+     * Voják a renegát používají vrhací nože, takže mohou
+     * útočit na hráče i z větší vzdálenosti.
+     *
+     * Ostatní NPC se musí nejprve dostat do svého útočného dosahu.
+     *
+     * @param hrac hráč, proti kterému NPC bojuje
+     */
+    public void udelejTah(Hrac hrac) {
+        // Mrtvé NPC nemůže provádět žádné akce.
+        if (this.getZdravi() <= 0) {
+            return;
         }
 
+        // Voják a renegát mají útok na dálku pomocí vrhacích nožů.
+        if (typ == TypNPC.VOJAK || typ == TypNPC.RENEGAT) {
+            hrac.uberZdravi(Predmet.VRHACI_NUZ.getSilaUcinku());
+
+            // Po útoku se NPC vzdálí.
+            vzdalenost = 20;
+            return;
+        }
+
+        // Ostatní NPC používají standardní útok zblízka.
+        if (vzdalenost > vzdalenostProUtok) {
+            vzdalenost = Math.max(0, vzdalenost - 5);
+        } else {
+            hrac.uberZdravi(sila);
+
+            // Po útoku se NPC vzdálí.
+            vzdalenost = 20;
+        }
     }
 
 }

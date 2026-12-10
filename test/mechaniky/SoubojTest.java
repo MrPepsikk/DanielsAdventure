@@ -99,6 +99,68 @@ class SoubojTest {
         assertFalse(vysledek.contains("Začíná tvůj tah."));
     }
 
+    @Test
+    void vojakUtociNaHraceZDalky() {
+        NPC vojak = new NPC(
+                "Voják",
+                TypNPC.VOJAK,
+                100,
+                100,
+                5,
+                500,
+                5
+        );
+
+        vojak.udelejTah(hrac);
+
+        assertEquals(
+            Math.max(0, 20 - Predmet.VRHACI_NUZ.getSilaUcinku()),
+            hrac.getZdravi()
+        );
+
+        assertEquals(20, vojak.getVzdalenost());
+    }
+
+    @Test
+    void renegatUtociNaHraceZDalky() {
+        NPC renegat = new NPC(
+                "Renegát",
+                TypNPC.RENEGAT,
+                100,
+                100,
+                5,
+                500,
+                5
+        );
+
+        renegat.udelejTah(hrac);
+
+        assertEquals(
+            Math.max(0, 20 - Predmet.VRHACI_NUZ.getSilaUcinku()),
+            hrac.getZdravi()
+        );
+
+        assertEquals(20, renegat.getVzdalenost());
+    }
+
+    @Test
+    void beznyNepritelSeNejprvePriblizi() {
+        NPC nepritel = new NPC(
+                "Výběrčí daní",
+                TypNPC.NEPRATEL,
+                100,
+                100,
+                5,
+                50,
+                5
+        );
+
+        nepritel.udelejTah(hrac);
+
+        assertEquals(20, hrac.getZdravi());
+        assertEquals(45, nepritel.getVzdalenost());
+    }
+
     private Souboj soubojS(NPC... nepratele) {
         return new Souboj(hrac, new ArrayList<>(List.of(nepratele)), 3);
     }
