@@ -254,7 +254,7 @@ class SoubojTest {
     @Test
     void utokKukriRozlisiNeplatnyCil() {
         Souboj souboj = soubojS(nepritelSeZdravim(40, 10));
-    
+
         assertTrue(souboj.uderit(5).contains("Neplatný cíl"));
     }
 
@@ -310,6 +310,32 @@ class SoubojTest {
         assertTrue(souboj.bum().contains("Nemáš dostatek akčních bodů"));
         assertEquals(1, hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA));
     }
+
+    
+    @Test
+    void nepritelVypiseInformaciOPriblizeni() {
+        NPC nepritel = nepritelSeZdravim(40, 10);
+        Souboj souboj = soubojS(nepritel);
+
+        String vysledek = souboj.ukonciTah();
+
+        assertTrue(vysledek.contains("Protivník se přiblížil"));
+        assertTrue(vysledek.contains("10 -> 5"));
+        assertEquals(5, nepritel.getVzdalenost());
+    }
+
+    @Test
+    void nepritelVypiseInformaciOVzdaleni() {
+        NPC nepritel = nepritelSeZdravim(40, 5);
+        Souboj souboj = soubojS(nepritel);
+
+        String vysledek = souboj.ukonciTah();
+
+        assertTrue(vysledek.contains("Protivník se vzdálil"));
+        assertTrue(vysledek.contains("5 -> 20"));
+        assertEquals(20, nepritel.getVzdalenost());
+    }
+
 
 
     private Souboj soubojS(NPC... nepratele) {
