@@ -10,7 +10,6 @@ public class Souboj {
     private ArrayList<NPC> nepratele;
     private int actionPoints;
 
-
     public Souboj(Hrac hrac, ArrayList<NPC> nepratele, int actionPoints) {
         this.hrac = hrac;
         this.nepratele = nepratele;
@@ -209,14 +208,5 @@ public class Souboj {
             return "Vyhnutí se nezdařilo.\n" + ukonciTah();
         }
     }
-
-
-
-    //boolean jeSoubojUkoncen()
-    //{
-        //nevidim moc pointu tohoto. Jak rikam spis bych udelal ze se vraci v predchozich tahach boolean jestli bitva skoncila nebo ne (ty jsi dead nebo vsivhni enemies)
-        //hold place, place holder, plac, pláču.
-        //return false;
-    //}
 
 }
