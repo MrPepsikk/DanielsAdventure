@@ -130,7 +130,7 @@ public class Hrac extends Postava {
     }
 
     //tostejny
-    public String vypisStaus()
+    public String vypisStatus()
     {
         return "Zdraví: " + getZdravi() + "/" + getMaximalniZdravi()
                 + " | Lokace: " + acctualLokace + " | Sektor: " + actualSector
