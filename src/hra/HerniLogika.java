@@ -292,17 +292,17 @@ public class HerniLogika {
 
     private void zebrani(NPC npc, ArrayList<NPC> nepratele) {
         Interakce interakce = new Interakce(hrac, npc.getTyp());
+
         while (stav == StavHry.PROBIHA) {
-            System.out.println(npc.getJmeno() + " tě žádá o pivo.");
-            System.out.println("Zvol: prijmout | odmitnout");
+            System.out.println("\n" + npc.getJmeno() + " tě žádá o pivo.");
+            System.out.println("Dostupné možnosti:");
+            System.out.println("- prijmout: daruješ jedno pivo.");
+            System.out.println("- odmitnout: odmítneš žádost, bezdomovec může zaútočit.");
 
             String volba = nactiVstup();
-
             if (volba == null) return;
 
             if (volba.equals("prijmout")) {
-                // Pokud hráč nemá pivo, pouze vypíšeme upozornění.
-                // Přijetí bez piva se nesmí považovat za odmítnutí.
                 if (hrac.pocetPredmetu(Predmet.PIVO) < 1) {
                     System.out.println("Nemáš žádné pivo, které bys mohl darovat.");
                     return;
@@ -313,14 +313,17 @@ public class HerniLogika {
             }
 
             if (volba.equals("odmitnout")) {
-                // Náhodný útok se vyhodnocuje pouze při skutečném odmítnutí.
                 if (interakce.odmitnoutZebrani()) {
+                    System.out.println(npc.getJmeno() + " se rozzlobil a zaútočí na tebe!");
                     nepratele.add(npc);
+                } else {
+                    System.out.println(npc.getJmeno() + " přijal tvoje odmítnutí.");
                 }
                 return;
             }
 
-            System.out.println("Tomuto nerozumím. Zadej prijmout nebo odmitnout.");
+            System.out.println("Neplatná volba: " + volba);
+            System.out.println("Zadej jednu z možností: prijmout nebo odmitnout.");
         }
     }
 
@@ -328,29 +331,46 @@ public class HerniLogika {
         Interakce interakce = new Interakce(hrac, npc);
 
         while (stav == StavHry.PROBIHA) {
-            System.out.println(npc.getJmeno() + " ti nabízí vrhací nůž výměnou za jedno pivo.");
-            System.out.println("Zvol: prijmout | ukrast | odejit");
+            System.out.println("\n" + npc.getJmeno()
+                    + " ti nabízí vrhací nůž výměnou za jedno pivo.");
+
+            // Hráč vidí všechny dostupné možnosti a jejich význam.
+            System.out.println("Dostupné možnosti:");
+            System.out.println("- prijmout: vyměníš jedno pivo za vrhací nůž.");
+            System.out.println("- ukrast: pokusíš se ukrást vrhací nůž.");
+            System.out.println("- odejit: ukončíš jednání s obchodníkem.");
+
             String volba = nactiVstup();
             if (volba == null) return;
 
             switch (volba) {
-                case "prijmout" -> System.out.println(interakce.prijmoutObchod());
+                case "prijmout" -> {
+                    System.out.println(interakce.prijmoutObchod());
+                }
+
                 case "ukrast" -> {
                     if (!npc.maZasobuVrhacichNozu()) {
                         System.out.println("Obchodník už nemá žádné vrhací nože.");
                     } else if (interakce.pokusOKradez()) {
                         System.out.println("Krádež se zdařila. Získal jsi vrhací nůž.");
                     } else {
-                        System.out.println("Krádež se nezdařila. " + npc.getJmeno() + " se brání!");
+                        System.out.println("Krádež se nezdařila. "
+                                + npc.getJmeno() + " tě přistihl a zaútočí na tebe!");
                         nepratele.add(npc);
                     }
                 }
-                case "odejit" -> System.out.println(interakce.odejit());
+
+                case "odejit" -> {
+                    System.out.println(interakce.odejit());
+                }
+
                 default -> {
-                    System.out.println("Tomuto nerozumím. Zadej prijmout, ukrast nebo odejit.");
+                    System.out.println("Neplatná volba: " + volba);
+                    System.out.println("Zadej jednu z možností: prijmout, ukrast nebo odejit.");
                     continue;
                 }
             }
+
             return;
         }
     }
