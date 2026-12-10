@@ -2,19 +2,36 @@ package mechaniky;
 
 import postavy.Hrac;
 import predmety.Predmet;
-
 import postavy.TypNPC;
+import postavy.NPC;
+
+import java.util.function.DoubleSupplier;
 
 public class Interakce {
     private final Hrac hrac;
     private final TypNPC typ;
+    private final NPC obchodnik;
+    private final DoubleSupplier generatorNahody;
 
+    // Konstruktor používaný například při žebrání.
     public Interakce(Hrac hrac, TypNPC typ) {
-        if (typ != TypNPC.OBCHODNIK && typ != TypNPC.ZEBRAK) {
-            throw new IllegalArgumentException("S tímto typem postavy nelze obchodovat ani vyjednávat.");
-        }
         this.hrac = hrac;
         this.typ = typ;
+        this.obchodnik = null;
+        this.generatorNahody = Math::random;
+    }
+
+    // Konstruktor pro interakci s konkrétním obchodníkem.
+    public Interakce(Hrac hrac, NPC obchodnik) {
+        this(hrac, obchodnik, Math::random);
+    }
+
+    // umoznuje při testování nastavit vlastní náhodu.
+    Interakce(Hrac hrac, NPC obchodnik, DoubleSupplier generatorNahody) {
+        this.hrac = hrac;
+        this.obchodnik = obchodnik;
+        this.typ = obchodnik.getTyp();
+        this.generatorNahody = generatorNahody;
     }
 
     private void overTyp(TypNPC ocekavanyTyp) {
@@ -24,27 +41,34 @@ public class Interakce {
     }
 
     //obchodnik
-    public String prijmoutObchod()
-    {
+    public String prijmoutObchod() {
         overTyp(TypNPC.OBCHODNIK);
 
-        if(hrac.pocetPredmetu(Predmet.PIVO) < 1)
-        {
+        if (obchodnik == null || !obchodnik.maZasobuVrhacichNozu()) {
+            return "Obchodník už nemá žádné vrhací nože.";
+        }
+
+        if (hrac.pocetPredmetu(Predmet.PIVO) < 1) {
             return "Nemáš žádné pivo, které bys mohl nabídnout.";
         }
 
+        obchodnik.odeberVrhaciNuz();
         hrac.odeberPredmet(Predmet.PIVO, 1);
         hrac.pridejPredmet(Predmet.VRHACI_NUZ, 1);
-        return "Obchod dokončen: odevzdal jsi pivo a získal vrhací nůž.";
 
+        return "Obchod dokončen: odevzdal jsi pivo a získal vrhací nůž.";
     }
 
     //obchodnik
-    public boolean pokusOKradez()
-    {
+    public boolean pokusOKradez() {
         overTyp(TypNPC.OBCHODNIK);
-        if (Math.random() < 0.5)
-        {
+
+        if (obchodnik == null || !obchodnik.maZasobuVrhacichNozu()) {
+            return false;
+        }
+
+        if (generatorNahody.getAsDouble() < 0.5) {
+            obchodnik.odeberVrhaciNuz();
             hrac.pridejPredmet(Predmet.VRHACI_NUZ, 1);
             return true;
         }

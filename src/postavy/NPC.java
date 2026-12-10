@@ -9,10 +9,14 @@ public class NPC extends Postava {
     private int sila;
     private int vzdalenost;
     private int vzdalenostProUtok;
+    // Počet vrhacích nožů, které má obchodník k dispozici.
+    private int zasobaVrhacichNozu;
 
     public NPC(String jmeno, TypNPC typ, int zdravi, int maximalniZdravi, int sila, int vzdalenost, int vzdalenostProUtok) {
         super(jmeno, zdravi, maximalniZdravi);
         this.typ = Objects.requireNonNull(typ, "Typ postavy.NPC nesmí být null.");
+        // Obchodník začíná s jedním vrhacím nožem.
+        this.zasobaVrhacichNozu = typ == TypNPC.OBCHODNIK ? 1 : 0;
         this.sila = sila;
         this.vzdalenost = vzdalenost;
         this.vzdalenostProUtok = vzdalenostProUtok;
@@ -60,6 +64,27 @@ public class NPC extends Postava {
             // Po útoku se NPC vzdálí.
             vzdalenost = 20;
         }
+    }
+
+    /**
+     * Zjistí, zda má obchodník ještě nějaké vrhací nože.
+     */
+    public boolean maZasobuVrhacichNozu() {
+        return zasobaVrhacichNozu > 0;
+    }
+
+    /**
+     * Odebere jeden vrhací nůž ze zásoby obchodníka.
+     *
+     * @return true, pokud se nůž podařilo odebrat
+     */
+    public boolean odeberVrhaciNuz() {
+        if (zasobaVrhacichNozu <= 0) {
+            return false;
+        }
+
+        zasobaVrhacichNozu--;
+        return true;
     }
 
 }

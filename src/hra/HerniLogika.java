@@ -325,7 +325,8 @@ public class HerniLogika {
     }
 
     private void obchodovani(NPC npc, ArrayList<NPC> nepratele) {
-        Interakce interakce = new Interakce(hrac, npc.getTyp());
+        Interakce interakce = new Interakce(hrac, npc);
+
         while (stav == StavHry.PROBIHA) {
             System.out.println(npc.getJmeno() + " ti nabízí vrhací nůž výměnou za jedno pivo.");
             System.out.println("Zvol: prijmout | ukrast | odejit");
@@ -335,7 +336,9 @@ public class HerniLogika {
             switch (volba) {
                 case "prijmout" -> System.out.println(interakce.prijmoutObchod());
                 case "ukrast" -> {
-                    if (interakce.pokusOKradez()) {
+                    if (!npc.maZasobuVrhacichNozu()) {
+                        System.out.println("Obchodník už nemá žádné vrhací nože.");
+                    } else if (interakce.pokusOKradez()) {
                         System.out.println("Krádež se zdařila. Získal jsi vrhací nůž.");
                     } else {
                         System.out.println("Krádež se nezdařila. " + npc.getJmeno() + " se brání!");
