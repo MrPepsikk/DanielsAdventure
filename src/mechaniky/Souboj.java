@@ -100,20 +100,33 @@ public class Souboj {
         return vrat;
     }
 
-    public String ukonciTah()
-    {
+
+    public String ukonciTah() {
         String vrat = "\nTAH NEPŘÁTEL\n------------\n";
-        for(NPC enemy : nepratele)
-        {
-            if (enemy.getZdravi() > 0)
-            {
-                vrat += enemy.getJmeno() + " útočí. Zdraví Daniela: " + hrac.getZdravi();
+
+        for (NPC enemy : nepratele) {
+            // Mrtví nepřátelé už nemohou útočit.
+            if (enemy.getZdravi() > 0) {
+
+                vrat += enemy.getJmeno() + " útočí. Zdraví Daniela: "
+                        + hrac.getZdravi();
+
                 enemy.udelejTah(hrac);
+
                 vrat += " -> " + hrac.getZdravi() + "\n";
+
+                // Pokud Daniel zemřel, nepřátelský tah okamžitě končí.
+                if (hrac.getZdravi() <= 0) {
+                    vrat += "\nDaniel padl. Konec hry.";
+                    return vrat;
+                }
             }
         }
+
+        // Další hráčův tah začne pouze tehdy, pokud Daniel přežil.
         vrat += "Nepřátelský tah skončil. Začíná tvůj tah.";
         actionPoints = 3;
+
         return vrat;
     }
 

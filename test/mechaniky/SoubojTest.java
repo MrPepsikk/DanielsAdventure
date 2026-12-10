@@ -69,6 +69,36 @@ class SoubojTest {
         assertTrue(souboj.jeSoubojUkoncen());
     }
 
+
+    @Test
+    void nepratelePrestanuUtocitPoSmrtiHrace() {
+        // Daniel má pouze 2 body zdraví.
+        Hrac slabyHrac = new Hrac(
+                "Daniel", 2, 20, new HashMap<>(), hrac.getAcctualLokace(), 1
+        );
+
+        NPC prvniNepritel = nepritelSeZdravim(20, 5);
+        NPC druhyNepritel = nepritelSeZdravim(20, 5);
+
+        Souboj souboj = new Souboj(
+                slabyHrac,
+                new ArrayList<>(List.of(prvniNepritel, druhyNepritel)),
+                3
+        );
+
+        String vysledek = souboj.ukonciTah();
+
+        // První nepřítel Daniela zabije.
+        assertEquals(0, slabyHrac.getZdravi());
+
+        // Druhý nepřítel už nesmí zaútočit.
+        assertEquals(5, druhyNepritel.getVzdalenost());
+
+        // Hra nesmí oznámit začátek dalšího hráčova tahu.
+        assertTrue(vysledek.contains("Konec hry."));
+        assertFalse(vysledek.contains("Začíná tvůj tah."));
+    }
+
     private Souboj soubojS(NPC... nepratele) {
         return new Souboj(hrac, new ArrayList<>(List.of(nepratele)), 3);
     }
