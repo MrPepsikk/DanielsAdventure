@@ -161,6 +161,51 @@ class SoubojTest {
         assertEquals(45, nepritel.getVzdalenost());
     }
 
+    @Test
+    void posileniNezvysiAkcniBodyNadSest() {
+        hrac.pridejPredmet(Predmet.LYSOHLAVKA, 1);
+        Souboj souboj = soubojS(nepritelSeZdravim(100, 10));
+
+        souboj.posilit();
+
+        assertTrue(souboj.vypsatStav().contains("Akční body: 6"));
+        assertEquals(0, hrac.pocetPredmetu(Predmet.LYSOHLAVKA));
+    }
+
+    @Test
+    void posileniPriPetiBodechDoplniPouzeJedenBod() {
+        hrac.pridejPredmet(Predmet.LYSOHLAVKA, 1);
+        Souboj souboj = new Souboj(
+                hrac,
+                new ArrayList<>(List.of(nepritelSeZdravim(100, 10))),
+                5
+        );
+
+        souboj.posilit();
+
+        assertTrue(souboj.vypsatStav().contains("Akční body: 6"));
+    }
+
+    @Test
+    void bezLysohlavkySeAkcniBodyNezmeni() {
+        Souboj souboj = soubojS(nepritelSeZdravim(100, 10));
+
+        souboj.posilit();
+
+        assertTrue(souboj.vypsatStav().contains("Akční body: 3"));
+    }
+
+    @Test
+    void konstruktorNedovoliViceNezSestAkcnichBodu() {
+        Souboj souboj = new Souboj(
+                hrac,
+                new ArrayList<>(List.of(nepritelSeZdravim(100, 10))),
+                10
+        );
+
+        assertTrue(souboj.vypsatStav().contains("Akční body: 6"));
+    }
+
     private Souboj soubojS(NPC... nepratele) {
         return new Souboj(hrac, new ArrayList<>(List.of(nepratele)), 3);
     }

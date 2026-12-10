@@ -6,6 +6,9 @@ import postavy.NPC;
 import java.util.ArrayList;
 
 public class Souboj {
+    // Maximální počet akčních bodů, které může hráč mít.
+    private static final int MAX_ACTION_POINTS = 6;
+
     private Hrac hrac;
     private ArrayList<NPC> nepratele;
     private int actionPoints;
@@ -13,7 +16,8 @@ public class Souboj {
     public Souboj(Hrac hrac, ArrayList<NPC> nepratele, int actionPoints) {
         this.hrac = hrac;
         this.nepratele = nepratele;
-        this.actionPoints = actionPoints;
+        // Počáteční počet AP nesmí překročit povolené maximum.
+        this.actionPoints = Math.max(0, Math.min(actionPoints, MAX_ACTION_POINTS));
     }
 
     public boolean jeSoubojUkoncen() {
@@ -190,16 +194,34 @@ public class Souboj {
     }
 
 
-    public String posilit()
-    {
-        String vrat = "Nemáš žádnou lysohlávku.";
-        if (hrac.pocetPredmetu(Predmet.LYSOHLAVKA) > 0) {
-            vrat = "Použil jsi lysohlávku. Akční body: " + actionPoints;
-        actionPoints += Predmet.LYSOHLAVKA.getSilaUcinku(); // uprav podle toho, kolik AP ma pridat
-            vrat += " -> " + actionPoints + ".";
+    /**
+     * Použije lysohlávku a doplní hráči akční body.
+     * Počet AP nikdy nesmí překročit maximální povolenou hodnotu.
+     */
+    public String posilit() {
+        // Hráč nemá žádnou lysohlávku.
+        if (hrac.pocetPredmetu(Predmet.LYSOHLAVKA) <= 0) {
+            return "Nemáš žádnou lysohlávku.";
+        }
+
+        // Hráč už dosáhl maximálního počtu AP.
+        if (actionPoints >= MAX_ACTION_POINTS) {
+            return "Už máš maximální počet akčních bodů.";
+        }
+
+        int puvodniAP = actionPoints;
+
+        // Přidáme AP, ale nepřekročíme maximum 6.
+        actionPoints = Math.min(
+                actionPoints + Predmet.LYSOHLAVKA.getSilaUcinku(),
+                MAX_ACTION_POINTS
+        );
+
+        // Použitá lysohlávka se odebere z inventáře.
         hrac.odeberPredmet(Predmet.LYSOHLAVKA, 1);
-    }
-        return vrat;
+
+        return "Použil jsi lysohlávku. Akční body: "
+                + puvodniAP + " -> " + actionPoints + ".";
     }
 
 
