@@ -10,7 +10,14 @@ public class Hrac extends Postava {
 
     public Hrac(String jmeno, int zdravi, int maximalniZdravi, HashMap<Predmet, Integer> inventar, Lokace acctualLokace, int actualSector) {
         super(jmeno, zdravi, maximalniZdravi);
-        this.inventar = inventar;
+        if (inventar == null)
+        {
+            this.inventar = new HashMap<>();
+        }
+        else
+        {
+            this.inventar = inventar;
+        }
         this.acctualLokace = acctualLokace;
         this.actualSector = actualSector;
     }
@@ -23,6 +30,12 @@ public class Hrac extends Postava {
     public void pridejPredmet( Predmet vec, int pocet)
     {
         //pocet kladny overit
+
+        if(pocet < 0 || vec == null)
+        {
+            return;
+        }
+
         if(inventar.containsKey(vec))
         {
             inventar.put(vec, inventar.get(vec) + pocet);
@@ -37,6 +50,12 @@ public class Hrac extends Postava {
     public void odeberPredmet(Predmet vec, int pocet)
     {
         //pocet jen kladny!!!!
+
+        if(pocet < 0 || vec == null)
+        {
+            return;
+        }
+
         if(inventar.containsKey(vec))
         {
             if(inventar.get(vec) - pocet > 0)
@@ -70,17 +89,14 @@ public class Hrac extends Postava {
             return "Tvůj inventář je prázdný.";
         }
 
-        // Vyfiltruje předměty s kladným počtem,
-        // převede je na text a spojí do jednoho řetězce.
-        String vypis = inventar.entrySet().stream()
-                .filter(entry -> entry.getValue() > 0)
-                .map(entry -> entry.getKey().getNazev()
-                        + " × " + entry.getValue() + "\n")
-                .collect(Collectors.joining());
+        // filtr.
+        String vypis = inventar.entrySet().stream().filter(entry -> entry.getValue() > 0).map(entry -> entry.getKey().getNazev() + " × " + entry.getValue() + "\n").collect(Collectors.joining());
 
-        return vypis.isEmpty()
-                ? "Tvůj inventář je prázdný."
-                : vypis;
+        if (vypis.isEmpty()) {
+            return "Tvůj inventář je prázdný.";
+        } else {
+            return vypis;
+        }
     }
 
     public Lokace getAcctualLokace() {
@@ -88,7 +104,10 @@ public class Hrac extends Postava {
     }
 
     public void setAcctualLokace(Lokace acctualLokace) {
-        this.acctualLokace = acctualLokace;
+        if (acctualLokace != null)
+        {
+            this.acctualLokace = acctualLokace;
+        }
     }
 
     public int getActualSector() {
@@ -100,7 +119,14 @@ public class Hrac extends Postava {
     }
 
     public void setInventar(HashMap<Predmet, Integer> inventar) {
-        this.inventar = inventar;
+        if (inventar == null)
+        {
+            this.inventar = new HashMap<>();
+        }
+        else
+        {
+            this.inventar = inventar;
+        }
     }
 
     //tostejny

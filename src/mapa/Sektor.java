@@ -43,9 +43,13 @@ public class Sektor {
       //asi pak kontrolovat jestli jsou vubec zivy, pak az predavat? Mrtvoly tam muzou zustat I guess, nemusime mazat podle me.
       for (NPC typek: npcs)
       {
-         predat.add(typek);
+          if(typek.getZdravi() > 0)
+          {
+              predat.add(typek);
+          }
+
       }
    }
 
-   //velmi empty dodat veci domyslet
+
 }
