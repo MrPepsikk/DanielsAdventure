@@ -150,27 +150,52 @@ public class Souboj {
         return vratitString;
     }
 
-    public String bum()
-    {
-        String vrat = "Bombu se nepodařilo použít. Zkontroluj zásoby a akční body.";
-        if (hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA) > 0 && actionPoints >= Predmet.TRUBKOVA_BOMBA.getCenaAkce())
-        {
-            vrat = "Hodil jsi trubkovou bombu!\n";
-            for (NPC enemy : nepratele)
-            {
-                if (enemy.getZdravi() > 0 && enemy.getVzdalenost() <= Predmet.TRUBKOVA_BOMBA.getMaxDosah())
-                {
-                    vrat += enemy.getJmeno() + " | zdraví před výbuchem: " + enemy.getZdravi();
-                    enemy.uberZdravi(Predmet.TRUBKOVA_BOMBA.getSilaUcinku());
-                    vrat += " -> " + enemy.getZdravi() + "\n";
-                }
-            }
-            hrac.odeberPredmet(Predmet.TRUBKOVA_BOMBA, 1);
-            actionPoints = actionPoints - Predmet.TRUBKOVA_BOMBA.getCenaAkce();
-            if (actionPoints <= 0 && !jeSoubojUkoncen()) {
-                vrat += "\n" + ukonciTah();
+    /**
+     * Použije trubkovou bombu a poškodí všechny živé nepřátele v jejím dosahu.
+     * Bomba i akční body se spotřebují pouze při zásahu alespoň jednoho nepřítele.
+     */
+    public String bum() {
+        // Kontrola dostupné bomby a potřebných akčních bodů.
+        if (hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA) <= 0
+                || actionPoints < Predmet.TRUBKOVA_BOMBA.getCenaAkce()) {
+            return "Bombu se nepodařilo použít. Zkontroluj zásoby a akční body.";
+        }
+
+        // Nejdříve ověříme, jestli je vůbec někdo v dosahu výbuchu.
+        boolean zasazitelnyNepritel = nepratele.stream().anyMatch(enemy ->
+                enemy.getZdravi() > 0
+                        && enemy.getVzdalenost() <= Predmet.TRUBKOVA_BOMBA.getMaxDosah()
+        );
+
+        // Pokud není žádný cíl, bomba ani AP se nespotřebují.
+        if (!zasazitelnyNepritel) {
+            return "V dosahu bomby není žádný živý protivník. Bomba nebyla spotřebována.";
+        }
+
+        String vrat = "Hodil jsi trubkovou bombu!\n";
+
+        // Poškodíme všechny živé nepřátele v dosahu výbuchu.
+        for (NPC enemy : nepratele) {
+            if (enemy.getZdravi() > 0
+                    && enemy.getVzdalenost() <= Predmet.TRUBKOVA_BOMBA.getMaxDosah()) {
+
+                vrat += enemy.getJmeno() + " | zdraví před výbuchem: "
+                        + enemy.getZdravi();
+
+                enemy.uberZdravi(Predmet.TRUBKOVA_BOMBA.getSilaUcinku());
+
+                vrat += " -> " + enemy.getZdravi() + "\n";
             }
         }
+
+        // Spotřebujeme bombu a akční body až po úspěšném zásahu.
+        hrac.odeberPredmet(Predmet.TRUBKOVA_BOMBA, 1);
+        actionPoints -= Predmet.TRUBKOVA_BOMBA.getCenaAkce();
+
+        if (actionPoints <= 0 && !jeSoubojUkoncen()) {
+            vrat += "\n" + ukonciTah();
+        }
+
         return vrat;
     }
 

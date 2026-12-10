@@ -206,6 +206,50 @@ class SoubojTest {
         assertTrue(souboj.vypsatStav().contains("Akční body: 6"));
     }
 
+    @Test
+    void bombaSeNespotrebujePokudJeNepritelMimoDosah() {
+        hrac.pridejPredmet(Predmet.TRUBKOVA_BOMBA, 1);
+
+        NPC nepritel = nepritelSeZdravim(100, 100);
+        Souboj souboj = soubojS(nepritel);
+
+        souboj.bum();
+
+        assertEquals(1, hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA));
+        assertTrue(souboj.vypsatStav().contains("Akční body: 3"));
+        assertEquals(100, nepritel.getZdravi());
+    }
+
+    @Test
+    void bombaSeNespotrebujePokudNeexistujeZivyNepritel() {
+        hrac.pridejPredmet(Predmet.TRUBKOVA_BOMBA, 1);
+
+        NPC nepritel = nepritelSeZdravim(0, 10);
+        Souboj souboj = soubojS(nepritel);
+
+        souboj.bum();
+
+        assertEquals(1, hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA));
+        assertTrue(souboj.vypsatStav().contains("Akční body: 3"));
+    }
+
+    @Test
+    void bombaSeSpotrebujePriZasahuNepritele() {
+        hrac.pridejPredmet(Predmet.TRUBKOVA_BOMBA, 1);
+
+        NPC nepritel = nepritelSeZdravim(100, 10);
+        
+        Souboj souboj = new Souboj(hrac, new ArrayList<>(List.of(nepritel)), 4);
+
+        souboj.bum();
+
+        assertEquals(0, hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA));
+        assertEquals(100 - Predmet.TRUBKOVA_BOMBA.getSilaUcinku(),
+                nepritel.getZdravi());
+
+        assertTrue(souboj.vypsatStav().contains("Akční body: 1"));
+    }
+
     private Souboj soubojS(NPC... nepratele) {
         return new Souboj(hrac, new ArrayList<>(List.of(nepratele)), 3);
     }
