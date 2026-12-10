@@ -238,7 +238,7 @@ class SoubojTest {
         hrac.pridejPredmet(Predmet.TRUBKOVA_BOMBA, 1);
 
         NPC nepritel = nepritelSeZdravim(100, 10);
-        
+
         Souboj souboj = new Souboj(hrac, new ArrayList<>(List.of(nepritel)), 4);
 
         souboj.bum();
@@ -249,6 +249,68 @@ class SoubojTest {
 
         assertTrue(souboj.vypsatStav().contains("Akční body: 1"));
     }
+
+
+    @Test
+    void utokKukriRozlisiNeplatnyCil() {
+        Souboj souboj = soubojS(nepritelSeZdravim(40, 10));
+    
+        assertTrue(souboj.uderit(5).contains("Neplatný cíl"));
+    }
+
+    @Test
+    void utokKukriRozlisiNedostatekAkcnichBodu() {
+        Souboj souboj = new Souboj(
+                hrac,
+                new ArrayList<>(List.of(nepritelSeZdravim(40, 10))),
+                1
+        );
+
+        assertTrue(souboj.uderit(0).contains("Nemáš dostatek akčních bodů"));
+    }
+
+    @Test
+    void vrzeniNozeRozlisiChybejiciVybaveni() {
+        Souboj souboj = soubojS(nepritelSeZdravim(40, 10));
+
+        assertTrue(souboj.vrhnout(0).contains("Nemáš žádný vrhací nůž."));
+    }
+
+    @Test
+    void vrzeniNozeRozlisiNedostatekAkcnichBodu() {
+        hrac.pridejPredmet(Predmet.VRHACI_NUZ, 1);
+
+        Souboj souboj = new Souboj(
+                hrac,
+                new ArrayList<>(List.of(nepritelSeZdravim(40, 10))),
+                0
+        );
+
+        assertTrue(souboj.vrhnout(0).contains("Nemáš dostatek akčních bodů"));
+        assertEquals(1, hrac.pocetPredmetu(Predmet.VRHACI_NUZ));
+    }
+
+    @Test
+    void bombaRozlisiChybejiciVybaveni() {
+        Souboj souboj = soubojS(nepritelSeZdravim(100, 10));
+
+        assertTrue(souboj.bum().contains("Nemáš žádnou trubkovou bombu."));
+    }
+
+    @Test
+    void bombaRozlisiNedostatekAkcnichBodu() {
+        hrac.pridejPredmet(Predmet.TRUBKOVA_BOMBA, 1);
+
+        Souboj souboj = new Souboj(
+                hrac,
+                new ArrayList<>(List.of(nepritelSeZdravim(100, 10))),
+                2
+        );
+
+        assertTrue(souboj.bum().contains("Nemáš dostatek akčních bodů"));
+        assertEquals(1, hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA));
+    }
+
 
     private Souboj soubojS(NPC... nepratele) {
         return new Souboj(hrac, new ArrayList<>(List.of(nepratele)), 3);

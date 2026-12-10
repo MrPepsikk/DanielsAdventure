@@ -28,77 +28,88 @@ public class Souboj {
                 .noneMatch(enemy -> enemy.getZdravi() > 0);
     }
 
-    public String uderit(int cil)
-    {
 
-        //asi nejak resit mrtvy, jako zdravi nejde do minus ale nema to moc pointu hazet do mrtvych. Pak az predavame stav tak by jsme to meli brat jako kdyby hrac dal spatne jmeno, a v stavu bitvy nevypisovat mrtveho enemaka
-        if(actionPoints >= Predmet.KUKRI.getCenaAkce() && cil >= 0 && cil < nepratele.size())
-        {
-            NPC typek = nepratele.get(cil);
-
-            if(typek.getZdravi() <= 0)
-            {
-                return "Tento protivník už byl poražen.";
-            }
-
-            String vrat = "";
-
-            if(typek.getVzdalenost() <= Predmet.KUKRI.getMaxDosah())
-            {
-                vrat = "Zasáhl jsi " + typek.getJmeno() + ". Zdraví před zásahem: "
-                        + typek.getZdravi();
-                typek.uberZdravi(Predmet.KUKRI.getSilaUcinku());
-                vrat += " -> " + typek.getZdravi() + ".";
-                actionPoints = actionPoints - Predmet.KUKRI.getCenaAkce();
-
-                if(actionPoints <= 0 && !jeSoubojUkoncen())
-                {
-                    vrat += "\n" + ukonciTah();
-                }
-                return vrat;
-
-            }
-            else
-            {
-                return typek.getJmeno() + " je mimo dosah kukri.";
-            }
+    public String uderit(int cil) {
+        // Ověření, zda zadaný index odpovídá existujícímu nepříteli.
+        if (cil < 0 || cil >= nepratele.size()) {
+            return "Neplatný cíl. Zadej platné číslo protivníka.";
         }
-        else
-        {
-            return "Útok se nezdařil. Zkontroluj cíl, dosah a akční body.";
+
+        NPC typek = nepratele.get(cil);
+
+        // Nelze útočit na již poraženého protivníka.
+        if (typek.getZdravi() <= 0) {
+            return "Tento protivník už byl poražen.";
         }
+
+        // Kontrola potřebných akčních bodů.
+        if (actionPoints < Predmet.KUKRI.getCenaAkce()) {
+            return "Nemáš dostatek akčních bodů pro útok kukri.";
+        }
+
+        // Kontrola dosahu zbraně.
+        if (typek.getVzdalenost() > Predmet.KUKRI.getMaxDosah()) {
+            return typek.getJmeno() + " je mimo dosah kukri.";
+        }
+
+        String vrat = "Zasáhl jsi " + typek.getJmeno()
+                + ". Zdraví před zásahem: " + typek.getZdravi();
+
+        typek.uberZdravi(Predmet.KUKRI.getSilaUcinku());
+
+        vrat += " -> " + typek.getZdravi() + ".";
+
+        // Akční body odečteme až po úspěšném zásahu.
+        actionPoints -= Predmet.KUKRI.getCenaAkce();
+
+        if (actionPoints <= 0 && !jeSoubojUkoncen()) {
+            vrat += "\n" + ukonciTah();
+        }
+
+        return vrat;
     }
 
-    public String vrhnout(int cil)
-    {
-        String vrat = "Vrhací nůž se nepodařilo použít. Zkontroluj cíl, zásoby a akční body.";
 
-        if(hrac.pocetPredmetu(Predmet.VRHACI_NUZ) > 0 && actionPoints >= Predmet.VRHACI_NUZ.getCenaAkce() && cil >= 0 && cil < nepratele.size() )
-        {
+    public String vrhnout(int cil) {
+        // Nejprve ověříme platnost cíle.
+        if (cil < 0 || cil >= nepratele.size()) {
+            return "Neplatný cíl. Zadej platné číslo protivníka.";
+        }
 
-            NPC typek = nepratele.get(cil);
+        NPC typek = nepratele.get(cil);
 
-            if(typek.getZdravi() <= 0)
-            {
-                return "Tento protivník už byl poražen.";
-            }
+        if (typek.getZdravi() <= 0) {
+            return "Tento protivník už byl poražen.";
+        }
 
-            if(typek.getVzdalenost() <= Predmet.VRHACI_NUZ.getMaxDosah()) {
-                vrat = "Zasáhl jsi " + typek.getJmeno() + ". Zdraví před zásahem: "
-                        + typek.getZdravi();
-                typek.uberZdravi(Predmet.VRHACI_NUZ.getSilaUcinku());
-                hrac.odeberPredmet(Predmet.VRHACI_NUZ,1);
-                vrat += " -> " + typek.getZdravi() + ".";
-                actionPoints = actionPoints - Predmet.VRHACI_NUZ.getCenaAkce();
+        // Kontrola dostupnosti vrhacího nože.
+        if (hrac.pocetPredmetu(Predmet.VRHACI_NUZ) <= 0) {
+            return "Nemáš žádný vrhací nůž.";
+        }
 
-                if(actionPoints <= 0 && !jeSoubojUkoncen())
-                {
-                    vrat += "\n" + ukonciTah();
-                }
-            } else {
-                vrat = typek.getJmeno() + " je mimo dosah.";
-            }
+        // Kontrola akčních bodů.
+        if (actionPoints < Predmet.VRHACI_NUZ.getCenaAkce()) {
+            return "Nemáš dostatek akčních bodů pro vržení nože.";
+        }
 
+        // Kontrola dosahu.
+        if (typek.getVzdalenost() > Predmet.VRHACI_NUZ.getMaxDosah()) {
+            return typek.getJmeno() + " je mimo dosah vrhacího nože.";
+        }
+
+        String vrat = "Zasáhl jsi " + typek.getJmeno()
+                + ". Zdraví před zásahem: " + typek.getZdravi();
+
+        typek.uberZdravi(Predmet.VRHACI_NUZ.getSilaUcinku());
+
+        // Nůž i akční body spotřebujeme pouze při úspěšném zásahu.
+        hrac.odeberPredmet(Predmet.VRHACI_NUZ, 1);
+        actionPoints -= Predmet.VRHACI_NUZ.getCenaAkce();
+
+        vrat += " -> " + typek.getZdravi() + ".";
+
+        if (actionPoints <= 0 && !jeSoubojUkoncen()) {
+            vrat += "\n" + ukonciTah();
         }
 
         return vrat;
@@ -155,26 +166,29 @@ public class Souboj {
      * Bomba i akční body se spotřebují pouze při zásahu alespoň jednoho nepřítele.
      */
     public String bum() {
-        // Kontrola dostupné bomby a potřebných akčních bodů.
-        if (hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA) <= 0
-                || actionPoints < Predmet.TRUBKOVA_BOMBA.getCenaAkce()) {
-            return "Bombu se nepodařilo použít. Zkontroluj zásoby a akční body.";
+        // Kontrola dostupnosti bomby.
+        if (hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA) <= 0) {
+            return "Nemáš žádnou trubkovou bombu.";
         }
 
-        // Nejdříve ověříme, jestli je vůbec někdo v dosahu výbuchu.
+        // Kontrola akčních bodů.
+        if (actionPoints < Predmet.TRUBKOVA_BOMBA.getCenaAkce()) {
+            return "Nemáš dostatek akčních bodů pro použití bomby.";
+        }
+
+        // Zjistíme, zda je v dosahu alespoň jeden živý nepřítel.
         boolean zasazitelnyNepritel = nepratele.stream().anyMatch(enemy ->
                 enemy.getZdravi() > 0
                         && enemy.getVzdalenost() <= Predmet.TRUBKOVA_BOMBA.getMaxDosah()
         );
 
-        // Pokud není žádný cíl, bomba ani AP se nespotřebují.
         if (!zasazitelnyNepritel) {
             return "V dosahu bomby není žádný živý protivník. Bomba nebyla spotřebována.";
         }
 
         String vrat = "Hodil jsi trubkovou bombu!\n";
 
-        // Poškodíme všechny živé nepřátele v dosahu výbuchu.
+        // Bomba poškodí všechny živé nepřátele v dosahu.
         for (NPC enemy : nepratele) {
             if (enemy.getZdravi() > 0
                     && enemy.getVzdalenost() <= Predmet.TRUBKOVA_BOMBA.getMaxDosah()) {
@@ -188,7 +202,7 @@ public class Souboj {
             }
         }
 
-        // Spotřebujeme bombu a akční body až po úspěšném zásahu.
+        // Spotřebování bomby a akčních bodů po úspěšném použití.
         hrac.odeberPredmet(Predmet.TRUBKOVA_BOMBA, 1);
         actionPoints -= Predmet.TRUBKOVA_BOMBA.getCenaAkce();
 
@@ -198,6 +212,7 @@ public class Souboj {
 
         return vrat;
     }
+
 
     public String  vylecit()
     {
