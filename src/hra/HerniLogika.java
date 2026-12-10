@@ -295,22 +295,31 @@ public class HerniLogika {
         while (stav == StavHry.PROBIHA) {
             System.out.println(npc.getJmeno() + " tě žádá o pivo.");
             System.out.println("Zvol: prijmout | odmitnout");
+
             String volba = nactiVstup();
+
             if (volba == null) return;
 
-            if (volba.equals("prijmout") && hrac.pocetPredmetu(Predmet.PIVO) > 0) {
+            if (volba.equals("prijmout")) {
+                // Pokud hráč nemá pivo, pouze vypíšeme upozornění.
+                // Přijetí bez piva se nesmí považovat za odmítnutí.
+                if (hrac.pocetPredmetu(Predmet.PIVO) < 1) {
+                    System.out.println("Nemáš žádné pivo, které bys mohl darovat.");
+                    return;
+                }
+
                 System.out.println(interakce.prijmoutZebrani());
                 return;
             }
-            if (volba.equals("odmitnout") || volba.equals("prijmout")) {
-                if (volba.equals("prijmout")) {
-                    System.out.println("Nemáš žádné pivo, které bys mohl darovat.");
-                }
+
+            if (volba.equals("odmitnout")) {
+                // Náhodný útok se vyhodnocuje pouze při skutečném odmítnutí.
                 if (interakce.odmitnoutZebrani()) {
                     nepratele.add(npc);
                 }
                 return;
             }
+
             System.out.println("Tomuto nerozumím. Zadej prijmout nebo odmitnout.");
         }
     }

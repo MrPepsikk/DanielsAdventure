@@ -311,7 +311,7 @@ class SoubojTest {
         assertEquals(1, hrac.pocetPredmetu(Predmet.TRUBKOVA_BOMBA));
     }
 
-    
+
     @Test
     void nepritelVypiseInformaciOPriblizeni() {
         NPC nepritel = nepritelSeZdravim(40, 10);
