@@ -254,10 +254,10 @@ Výsledky testů Maven ukládá do adresáře `target/surefire-reports/`.
 
 Na vývoji hry se podíleli:
 
-- Pavel Zenáhlík
-- David Topol
-- Jakub Hušek
-- Vojtěch Vízner
+- Pavel Zenáhlík (ZenytPablo)
+- David Topol (MrPepsikk)
+- Jakub Hušek (zero-devv)
+- Vojtěch Vízner (vojta536)
 
 ---
 
