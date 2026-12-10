@@ -27,7 +27,7 @@ public class HerniLogika {
     private final Hrac hrac;
     private final ArrayList<Lokace> lokace;
     private final Scanner scanner;
-    private final Uloziste uloziste = new Uloziste();
+    private final Uloziste uloziste;
     private StavHry stav = StavHry.PROBIHA;
 
     // Každá nabídka má vlastní sadu povolených příkazů.
@@ -36,9 +36,14 @@ public class HerniLogika {
     private final SpravcePrikazu prikazyAkci = new SpravcePrikazu();
 
     public HerniLogika(Hrac hrac, ArrayList<Lokace> lokace, Scanner scanner) {
+        this(hrac, lokace, scanner, new Uloziste());
+    }
+
+    public HerniLogika(Hrac hrac, ArrayList<Lokace> lokace, Scanner scanner, Uloziste uloziste) {
         this.hrac = hrac;
         this.lokace = lokace;
         this.scanner = scanner;
+        this.uloziste = uloziste;
         registrujPrikazy();
     }
 
@@ -200,9 +205,7 @@ public class HerniLogika {
     }
 
     private void nacistBehemHry() {
-        if (nactiHru() && hrac.getZdravi() > 0) {
-            setkani();
-        }
+        nactiHru();
     }
 
     void pohyb(int smer)
@@ -296,8 +299,12 @@ public class HerniLogika {
         }
     }
 
+    protected Interakce vytvorInterakci(NPC npc) {
+        return new Interakce(hrac, npc);
+    }
+
     private void zebrani(NPC npc, ArrayList<NPC> nepratele) {
-        Interakce interakce = new Interakce(hrac, npc.getTyp());
+        Interakce interakce = vytvorInterakci(npc);
         while (stav == StavHry.PROBIHA) {
             System.out.println(npc.getJmeno() + " tě žádá o pivo.");
             System.out.println("Zvol: prijmout | odmitnout");
@@ -308,13 +315,12 @@ public class HerniLogika {
                 System.out.println(interakce.prijmoutZebrani());
                 return;
             }
-            if (volba.equals("odmitnout") || volba.equals("prijmout")) {
-                if (volba.equals("prijmout")) {
-                    System.out.println("Nemáš žádné pivo, které bys mohl darovat.");
-                }
-                if (interakce.odmitnoutZebrani()) {
-                    nepratele.add(npc);
-                }
+            if (volba.equals("prijmout")) {
+                System.out.println("Nemáš žádné pivo, které bys mohl darovat.");
+                return;
+            }
+            if (volba.equals("odmitnout")) {
+                if (interakce.odmitnoutZebrani()) nepratele.add(npc);
                 return;
             }
             System.out.println("Tomuto nerozumím. Zadej prijmout nebo odmitnout.");
@@ -322,7 +328,7 @@ public class HerniLogika {
     }
 
     private void obchodovani(NPC npc, ArrayList<NPC> nepratele) {
-        Interakce interakce = new Interakce(hrac, npc.getTyp());
+        Interakce interakce = vytvorInterakci(npc);
         while (stav == StavHry.PROBIHA) {
             System.out.println(npc.getJmeno() + " ti nabízí vrhací nůž výměnou za jedno pivo.");
             System.out.println("Zvol: prijmout | ukrast | odejit");

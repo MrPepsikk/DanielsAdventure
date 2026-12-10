@@ -43,16 +43,16 @@ public class Main {
 
         Lokace tabor = lokace("Vojenský tábor",
                 sektor(Map.of(Predmet.PIVO, 2, Predmet.VRHACI_NUZ, 3)),
-                sektor(Map.of(), new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 15, 15)),
+                sektor(Map.of(), new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 15, 15, true)),
                 sektor(Map.of(Predmet.TRUBKOVA_BOMBA, 2)),
                 sektor(Map.of(),
-                        new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 15, 15),
-                        new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 20, 15)),
+                        new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 15, 15, true),
+                        new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 20, 15, true)),
                 sektor(Map.of(Predmet.PIVO, 2)));
 
         Lokace hustyLes = lokace("Hustý les",
                 sektor(Map.of(Predmet.PIVO, 2, Predmet.LYSOHLAVKA, 2)),
-                sektor(Map.of(), new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 15, 15)),
+                sektor(Map.of(), new NPC("Voják", TypNPC.NEPRATEL, 40, 40, 4, 15, 15, true)),
                 sektor(Map.of(Predmet.VRHACI_NUZ, 3, Predmet.TRUBKOVA_BOMBA, 2)),
                 sektor(Map.of(), new NPC("Predátor", TypNPC.BOSS, 100, 100, 5, 20, 15)),
                 sektor(Map.of()));
