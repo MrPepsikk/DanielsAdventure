@@ -17,7 +17,7 @@ public class Hrac extends Postava {
         }
         else
         {
-            this.inventar = inventar;
+            this.inventar = new HashMap<>(inventar);
         }
         this.acctualLokace = acctualLokace;
         this.actualSector = actualSector;
@@ -28,48 +28,39 @@ public class Hrac extends Postava {
     private Lokace acctualLokace;
     private int actualSector;
 
-    public void pridejPredmet( Predmet vec, int pocet)
-    {
-        //pocet kladny overit
+    public void pridejPredmet(Predmet vec, int pocet) {
+        if (pocet <= 0) {
+            throw new IllegalArgumentException("Počet musí být kladný.");
+        }
 
-        if(pocet < 0 || vec == null)
-        {
+        if (vec == null) {
             return;
         }
 
-        if(inventar.containsKey(vec))
-        {
-            inventar.put(vec, inventar.get(vec) + pocet);
-        }
-        else
-        {
-            inventar.put(vec,pocet);
-        }
-
-
+        inventar.put(vec, inventar.getOrDefault(vec, 0) + pocet);
     }
-    public void odeberPredmet(Predmet vec, int pocet)
-    {
-        //pocet jen kladny!!!!
 
-        if(pocet < 0 || vec == null)
-        {
+
+    public void odeberPredmet(Predmet vec, int pocet) {
+        if (pocet <= 0) {
+            throw new IllegalArgumentException("Počet musí být kladný.");
+        }
+
+        if (vec == null) {
             return;
         }
 
-        if(inventar.containsKey(vec))
-        {
-            if(inventar.get(vec) - pocet > 0)
-            {
-                inventar.put(vec, inventar.get(vec) - pocet);
-            }
-            else
-            {
-                inventar.remove(vec);
-            }
+        int aktualniPocet = inventar.getOrDefault(vec, 0);
 
+        if (pocet > aktualniPocet) {
+            return;
         }
 
+        if (pocet == aktualniPocet) {
+            inventar.remove(vec);
+        } else {
+            inventar.put(vec, aktualniPocet - pocet);
+        }
     }
 
     public int pocetPredmetu(Predmet vec)
@@ -95,14 +86,18 @@ public class Hrac extends Postava {
             return "Tvůj inventář je prázdný.";
         }
 
-        // filtr.
-        String vypis = inventar.entrySet().stream().filter(entry -> entry.getValue() > 0).map(entry -> entry.getKey().getNazev() + " × " + entry.getValue() + "\n").collect(Collectors.joining());
+        String vypis = inventar.entrySet().stream()
+                .filter(entry -> entry.getValue() > 0)
+                .sorted(Map.Entry.comparingByKey())
+                .map(entry -> entry.getKey().getNazev()
+                        + " × " + entry.getValue() + "\n")
+                .collect(Collectors.joining());
 
         if (vypis.isEmpty()) {
             return "Tvůj inventář je prázdný.";
-        } else {
-            return vypis;
         }
+
+        return vypis;
     }
 
     public Lokace getAcctualLokace() {
@@ -131,7 +126,7 @@ public class Hrac extends Postava {
         }
         else
         {
-            this.inventar = inventar;
+            this.inventar = new HashMap<>(inventar);
         }
     }
 

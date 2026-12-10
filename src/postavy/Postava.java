@@ -6,38 +6,37 @@ public abstract class Postava {
     private int maximalniZdravi;
 
 // dobrý večer
-    public Postava(String jmeno, int zdravi, int maximalniZdravi) {
-        this.jmeno = jmeno;
-        this.zdravi = zdravi;
-        this.maximalniZdravi = maximalniZdravi;
+public Postava(String jmeno, int zdravi, int maximalniZdravi) {
+    if (maximalniZdravi < 0 || zdravi < 0 || zdravi > maximalniZdravi) {
+        throw new IllegalArgumentException("Neplatné počáteční zdraví.");
     }
+
+    this.jmeno = jmeno;
+    this.zdravi = zdravi;
+    this.maximalniZdravi = maximalniZdravi;
+}
 
     public String getJmeno() {
         return jmeno;
     }
 
-    public void uberZdravi(int poskozeni)
-    {
-        //chyba kdyz poskozeni zaporn pak hodit
-        if(zdravi - poskozeni < 0)
-        {
-            zdravi = 0;
+    public void uberZdravi(int poskozeni) {
+        if (poskozeni < 0) {
+            throw new IllegalArgumentException("Poškození nesmí být záporné.");
         }
-        else
-        {
-            zdravi = zdravi - poskozeni;
-        }
+
+        zdravi = Math.max(0, zdravi - poskozeni);
     }
-    public void priberZdravi(int kolik)
-    {
-        //vstup by nemel byt zaporny
-        if(zdravi + kolik > maximalniZdravi)
-        {
-            zdravi = maximalniZdravi;
+
+    public void priberZdravi(int kolik) {
+        if (kolik < 0) {
+            throw new IllegalArgumentException("Léčení nesmí být záporné.");
         }
-        else
-        {
-            zdravi = zdravi + kolik;
+
+        if (kolik > maximalniZdravi - zdravi) {
+            zdravi = maximalniZdravi;
+        } else {
+            zdravi += kolik;
         }
     }
 
