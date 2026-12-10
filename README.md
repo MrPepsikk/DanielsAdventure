@@ -54,7 +54,7 @@ DanielsAdventure/
 | [`SpravcePrikazu`](src/prikazy/SpravcePrikazu.java) | Registrace, validace a vykonávání příkazů. |
 | [`Uloziste`](src/ukladani/Uloziste.java) | Zápis a načítání stavu hráče ze souboru JSON. |
 
-Herní svět a rozmístění předmětů a NPC jsou definovány přímo ve třídě `Main`. Vlastnosti předmětů lze upravit ve výčtovém typu [`Predmet`](src/predmety/Predmet.java).
+Herní svět a rozmístění předmětů a NPC jsou definovány přímo ve třídě `Main`. Vlastnosti předmětů lze upravit v enum typu [`Predmet`](src/predmety/Predmet.java).
 
 
 ## Autoři
