@@ -1,16 +1,21 @@
 package mapa;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 public class Lokace {
-   private String nazev;
-    private ArrayList<Sektor> sektory;
+   private final String nazev;
+    private final List<Sektor> sektory;
     private Lokace dalsiLokace;
     private Lokace predchoziLokace;
 
-    public Lokace(String nazev, ArrayList<Sektor> sektory) {
-        this.nazev = nazev;
-        this.sektory = sektory;
+    public Lokace(String nazev, List<Sektor> sektory) {
+        this.nazev = Objects.requireNonNull(nazev, "Název lokace nesmí být null.");
+        if (sektory == null || sektory.isEmpty() || sektory.contains(null)) {
+            throw new IllegalArgumentException("Lokace musí obsahovat alespoň jeden platný sektor.");
+        }
+        this.sektory = new ArrayList<>(sektory);
     }
 
     public void setDalsiLokace(Lokace dalsiLokace) {
@@ -46,6 +51,5 @@ public class Lokace {
     {
         return sektory.get(cisloSektoru);
     }
-
 
 }

@@ -2,6 +2,7 @@ package postavy;
 
 import mapa.Lokace;
 import predmety.Predmet;
+import java.util.Map;
 import java.util.HashMap;
 import java.util.stream.Collectors;
 
@@ -78,10 +79,15 @@ public class Hrac extends Postava {
             return inventar.get(vec);
 
         }
+
         else
         {
             return 0;
         }
+    }
+
+    public Map<Predmet, Integer> getInventar() {
+        return new HashMap<>(inventar);
     }
 
     public String vypisInventar() {

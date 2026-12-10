@@ -6,14 +6,22 @@ import predmety.Predmet;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Sektor {
-   private HashMap<Predmet, Integer> predmety;
-   private ArrayList<NPC> npcs;
+   private final Map<Predmet, Integer> predmety;
+   private final List<NPC> npcs;
 
-    public Sektor(HashMap<Predmet, Integer> predmety, ArrayList<NPC> npcs) {
-        this.predmety = predmety;
-        this.npcs = npcs;
+    public Sektor(Map<Predmet, Integer> predmety, List<NPC> npcs) {
+        if (predmety == null || npcs == null) {
+            throw new IllegalArgumentException("Předměty ani NPC nesmí být null.");
+        }
+        if (npcs.contains(null)) {
+            throw new IllegalArgumentException("Seznam NPC nesmí obsahovat null.");
+        }
+        this.predmety = new HashMap<>(predmety);
+        this.npcs = new ArrayList<>(npcs);
     }
 
     public String sebratPredmety(Hrac hrac)
@@ -37,18 +45,14 @@ public class Sektor {
        return vrat;
    }
 
-   public void getNpcs(ArrayList<NPC> predat)
-   {
+   public List<NPC> getNpcs() {
+       return npcs.stream()
+               .filter(npc -> npc.getZdravi() > 0)
+               .toList();
+   }
 
-      //asi pak kontrolovat jestli jsou vubec zivy, pak az predavat? Mrtvoly tam muzou zustat I guess, nemusime mazat podle me.
-      for (NPC typek: npcs)
-      {
-          if(typek.getZdravi() > 0)
-          {
-              predat.add(typek);
-          }
-
-      }
+   public void getNpcs(ArrayList<NPC> predat) {
+       predat.addAll(getNpcs());
    }
 
 

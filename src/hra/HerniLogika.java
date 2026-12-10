@@ -19,6 +19,7 @@ import prikazy.SpravcePrikazu;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -190,14 +191,7 @@ public class HerniLogika {
     }
 
     private void ulozitHru() {
-        HashMap<Predmet, Integer> aktualniInventar = new HashMap<>();
-        for (Predmet p : Predmet.values()) {
-            int pocet = hrac.pocetPredmetu(p);
-            if (pocet > 0) {
-                aktualniInventar.put(p, pocet);
-            }
-        }
-        uloziste.uloz(hrac, aktualniInventar);
+        uloziste.uloz(hrac);
     }
 
     /** Vrací informaci o úspěchu, aby menu nespustilo hru po chybě načtení. */
@@ -263,10 +257,10 @@ public class HerniLogika {
     }
 
     void setkani() {
-        ArrayList<NPC> npcs = new ArrayList<>();
+        List<NPC> npcs;
         ArrayList<NPC> nepratele = new ArrayList<>();
         Sektor sektor = hrac.getAcctualLokace().getSektor(hrac.getActualSector() - 1);
-        sektor.getNpcs(npcs);
+        npcs = sektor.getNpcs();
 
         for (NPC npc : npcs) {
             if (npc.getZdravi() <= 0) {
