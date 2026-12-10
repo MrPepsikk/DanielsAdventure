@@ -40,8 +40,8 @@ public class Uloziste {
         Objects.requireNonNull(hrac, "Hráč nesmí být null.");
         ObjectNode pozice = JSON.createObjectNode();
         pozice.put("zdravi", hrac.getZdravi());
-        pozice.put("lokace", hrac.getAcctualLokace().toString());
-        pozice.put("sektor", hrac.getActualSector());
+        pozice.put("lokace", hrac.getAktualniLokace().toString());
+        pozice.put("sektor", hrac.getAktualniSektor());
 
         ObjectNode inventar = pozice.putObject("inventar");
         Map<Predmet, Integer> hracuvInventar = hrac.getInventar();
@@ -125,8 +125,8 @@ public class Uloziste {
             } else if (rozdil < 0) {
                 hrac.uberZdravi(-rozdil);
             }
-            hrac.setAcctualLokace(cilovaLokace);
-            hrac.setActualSector(sektor);
+            hrac.setAktualniLokace(cilovaLokace);
+            hrac.setAktualniSektor(sektor);
             hrac.setInventar(novyInventar);
 
             System.out.println("Pozice byla načtena ze souboru " + kamSeUlozilo + ".");

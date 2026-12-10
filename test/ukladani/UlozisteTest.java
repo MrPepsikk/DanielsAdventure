@@ -35,14 +35,14 @@ class UlozisteTest {
 
         uloziste.uloz(hrac, inventar(Predmet.PIVO, 2));
         hrac.uberZdravi(7);
-        hrac.setAcctualLokace(obchod);
-        hrac.setActualSector(3);
+        hrac.setAktualniLokace(obchod);
+        hrac.setAktualniSektor(3);
         hrac.setInventar(inventar(Predmet.KUKRI, 1));
 
         assertTrue(uloziste.nacti(hrac, lokace));
         assertEquals(12, hrac.getZdravi());
-        assertSame(les, hrac.getAcctualLokace());
-        assertEquals(2, hrac.getActualSector());
+        assertSame(les, hrac.getAktualniLokace());
+        assertEquals(2, hrac.getAktualniSektor());
         assertEquals(2, hrac.pocetPredmetu(Predmet.PIVO));
         assertEquals(0, hrac.pocetPredmetu(Predmet.KUKRI));
     }
@@ -64,8 +64,8 @@ class UlozisteTest {
 
         assertFalse(uloziste.nacti(hrac, List.of(les)));
         assertEquals(15, hrac.getZdravi());
-        assertSame(les, hrac.getAcctualLokace());
-        assertEquals(2, hrac.getActualSector());
+        assertSame(les, hrac.getAktualniLokace());
+        assertEquals(2, hrac.getAktualniSektor());
         assertEquals(1, hrac.pocetPredmetu(Predmet.PIVO));
     }
 

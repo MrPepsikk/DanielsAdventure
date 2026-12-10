@@ -62,6 +62,7 @@ public class Main {
         les.setPredchoziLokace(pozemek);
         les.setDalsiLokace(obchod);
 
+        obchod.setPredchoziLokace(les);
         obchod.setDalsiLokace(tabor);
 
         tabor.setPredchoziLokace(obchod);

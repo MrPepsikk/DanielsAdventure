@@ -158,7 +158,7 @@ class HracTest {
         inventar.put(Predmet.PIVO, 2);
 
         Hrac novyHrac = new Hrac("Daniel", 15, 20,
-                inventar, hrac.getAcctualLokace(), 1);
+                inventar, hrac.getAktualniLokace(), 1);
 
         inventar.put(Predmet.PIVO, 9);
 
@@ -198,7 +198,7 @@ class HracTest {
     @Test
     void konstruktorPrijmeNullInventar() {
         Hrac novyHrac = new Hrac("Daniel", 15, 20,
-                null, hrac.getAcctualLokace(), 1);
+                null, hrac.getAktualniLokace(), 1);
 
         assertTrue(novyHrac.getInventar().isEmpty());
     }

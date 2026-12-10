@@ -132,8 +132,8 @@ public class HerniLogika {
                     ========================================
                               VÍTĚZSTVÍ
                     ========================================
-                    Daniel se vrací domů s jídlem.
-                    Jeho dobrodružství je u konce.
+                    Daniel získal potřebné jídlo, nasedá na rogalo
+                    a vrací se domů. Jeho dobrodružství je u konce.
                     """);
             case PROHRA -> System.out.println("""
 
@@ -187,7 +187,7 @@ public class HerniLogika {
 
     private void prozkoumat() {
         // Sektory hráče jsou číslované od 1, ArrayList od 0.
-        System.out.println(hrac.getAcctualLokace().getSektor(hrac.getActualSector() - 1).sebratPredmety(hrac));
+        System.out.println(hrac.getAktualniLokace().getSektor(hrac.getAktualniSektor() - 1).sebratPredmety(hrac));
     }
 
     private void ulozitHru() {
@@ -207,22 +207,25 @@ public class HerniLogika {
 
     void pohyb(int smer)
     {
-        Lokace aktualni = hrac.getAcctualLokace();
-        int sektor = hrac.getActualSector() + smer;
+        if (smer != -1 && smer != 1) {
+            System.out.println("Neplatný směr pohybu. Můžeš jít pouze o jeden sektor vpřed nebo vzad.");
+            return;
+        }
+
+        Lokace aktualni = hrac.getAktualniLokace();
+        int sektor = hrac.getAktualniSektor() + smer;
 
         if(sektor > aktualni.getPocetSektoru()) {
-            if (aktualni == lokace.get(lokace.size() - 1)) {
+            if (aktualni.getDalsiLokace() == null) {
+                System.out.println("Cesta dál odsud nepokračuje.");
                 if (hrac.pocetPredmetu(Predmet.POTRAVINY) > 0) {
-                    hrac.setAcctualLokace(lokace.get(0));
-                    hrac.setActualSector(1);
+                    System.out.println("Na konci cesty čeká rogalo, které Daniela odveze s nalezeným jídlem domů.");
+                    hrac.setAktualniLokace(domov(aktualni));
+                    hrac.setAktualniSektor(1);
                     stav = StavHry.VYHRA;
                 } else {
-                    System.out.println("Ještě nemáš potraviny. Cesta domů musí počkat.");
+                    System.out.println("Nemáš potraviny potřebné k návratu domů. Nejdřív je musíš najít.");
                 }
-                return;
-            }
-
-            if (aktualni.getDalsiLokace() == null) {
                 return;
             }
 
@@ -243,23 +246,32 @@ public class HerniLogika {
 
 
 
-        hrac.setAcctualLokace(aktualni);
-        hrac.setActualSector(sektor);
+        hrac.setAktualniLokace(aktualni);
+        hrac.setAktualniSektor(sektor);
 
         System.out.println("\n----------------------------------------");
         System.out.println(aktualni.toString().toUpperCase(Locale.ROOT));
         System.out.println("SEKTOR " + sektor + " Z " + aktualni.getPocetSektoru());
         System.out.println("----------------------------------------");
 
-        setkani();
+        if (stav == StavHry.PROBIHA) {
+            setkani();
+        }
 
+    }
 
+    private Lokace domov(Lokace lokace) {
+        Lokace domov = lokace;
+        while (domov.getPredchoziLokace() != null) {
+            domov = domov.getPredchoziLokace();
+        }
+        return domov;
     }
 
     void setkani() {
         List<NPC> npcs;
         ArrayList<NPC> nepratele = new ArrayList<>();
-        Sektor sektor = hrac.getAcctualLokace().getSektor(hrac.getActualSector() - 1);
+        Sektor sektor = hrac.getAktualniLokace().getSektor(hrac.getAktualniSektor() - 1);
         npcs = sektor.getNpcs();
 
         for (NPC npc : npcs) {

@@ -11,6 +11,10 @@ public class Hrac extends Postava {
 
     public Hrac(String jmeno, int zdravi, int maximalniZdravi, HashMap<Predmet, Integer> inventar, Lokace acctualLokace, int actualSector) {
         super(jmeno, zdravi, maximalniZdravi);
+        if (acctualLokace == null || actualSector < 1
+                || actualSector > acctualLokace.getPocetSektoru()) {
+            throw new IllegalArgumentException("Neplatná počáteční lokace nebo sektor.");
+        }
         if (inventar == null)
         {
             this.inventar = new HashMap<>();
@@ -100,23 +104,26 @@ public class Hrac extends Postava {
         return vypis;
     }
 
-    public Lokace getAcctualLokace() {
+    public Lokace getAktualniLokace() {
         return acctualLokace;
     }
 
-    public void setAcctualLokace(Lokace acctualLokace) {
-        if (acctualLokace != null)
-        {
-            this.acctualLokace = acctualLokace;
+    public void setAktualniLokace(Lokace aktualniLokace) {
+        if (aktualniLokace == null) {
+            throw new IllegalArgumentException("Aktuální lokace nesmí být null.");
         }
+        this.acctualLokace = aktualniLokace;
     }
 
-    public int getActualSector() {
+    public int getAktualniSektor() {
         return actualSector;
     }
 
-    public void setActualSector(int actualSector) {
-        this.actualSector = actualSector;
+    public void setAktualniSektor(int aktualniSektor) {
+        if (aktualniSektor < 1 || aktualniSektor > acctualLokace.getPocetSektoru()) {
+            throw new IllegalArgumentException("Sektor je mimo rozsah aktuální lokace.");
+        }
+        this.actualSector = aktualniSektor;
     }
 
     public void setInventar(HashMap<Predmet, Integer> inventar) {
