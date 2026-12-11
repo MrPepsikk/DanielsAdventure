@@ -182,7 +182,7 @@ public class Souboj {
     public String vyhnout() {
         if (actionPoints <= 0)
             return "Nemáš dostatek akčních bodů.";
-        
+
         actionPoints--;
 
         if (Math.random() < 0.5) {
