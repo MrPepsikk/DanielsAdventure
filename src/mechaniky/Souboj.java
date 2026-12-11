@@ -164,26 +164,32 @@ public class Souboj {
         if (hrac.pocetPredmetu(Predmet.LYSOHLAVKA) == 0) {
             return "Nemáš žádnou lysohlávku.";
         }
+
         if (actionPoints >= MAX_AKCNI_BODY) {
             return "Máš už maximální počet akčních bodů.";
         }
 
         int puvodniBody = actionPoints;
+
         actionPoints = Math.min(MAX_AKCNI_BODY,
                 actionPoints + Predmet.LYSOHLAVKA.getSilaUcinku());
+
         hrac.odeberPredmet(Predmet.LYSOHLAVKA, 1);
+
         return "Použil jsi lysohlávku. Akční body: " + puvodniBody + " -> " + actionPoints + ".";
     }
 
     public String vyhnout() {
-        if (actionPoints <= 0) {
+        if (actionPoints <= 0)
             return "Nemáš dostatek akčních bodů.";
-        }
+        
         actionPoints--;
+
         if (Math.random() < 0.5) {
             actionPoints = MAX_AKCNI_BODY;
             return "Úspěšně ses vyhnul útoku.";
         }
+
         return "Vyhnutí se nezdařilo.\n" + ukonciTah();
     }
 
