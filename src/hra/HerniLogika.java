@@ -117,6 +117,7 @@ public class HerniLogika {
                     Navazuješ tam, kde tvá cesta skončila.
                     """);
         }
+
         if (hrac.getZdravi() > 0) {
             setkani();
         }
@@ -131,6 +132,7 @@ public class HerniLogika {
         if (stav == StavHry.PROBIHA && hrac.getZdravi() <= 0) {
             stav = StavHry.PROHRA;
         }
+
         switch (stav) {
             case VYHRA -> System.out.println("""
 
