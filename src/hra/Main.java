@@ -12,7 +12,6 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        // Scanner vlastní Main, menu a hra jej pouze sdílejí.
         try (Scanner scanner = new Scanner(System.in)) {
             new Menu(scanner).spust();
         }

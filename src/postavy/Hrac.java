@@ -27,7 +27,6 @@ public class Hrac extends Postava {
         this.actualSector = actualSector;
     }
 
-    //integer ne int
     private HashMap<Predmet,Integer> inventar;
     private Lokace acctualLokace;
     private int actualSector;

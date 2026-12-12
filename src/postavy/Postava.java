@@ -5,7 +5,6 @@ public abstract class Postava {
     private int zdravi;
     private int maximalniZdravi;
 
-// dobrý večer
 public Postava(String jmeno, int zdravi, int maximalniZdravi) {
     if (maximalniZdravi < 0 || zdravi < 0 || zdravi > maximalniZdravi) {
         throw new IllegalArgumentException("Neplatné počáteční zdraví.");
