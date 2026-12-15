@@ -177,11 +177,18 @@ public class HerniLogika {
     }
 
     public void akce() {
-        System.out.println("\n========================================");
-        System.out.println("                  AKCE");
-        System.out.println("========================================");
-        System.out.println(prikazyAkci.vypisPrikazy());
-        provedPrikaz(prikazyAkci);
+        while (stav == StavHry.PROBIHA && hrac.getZdravi() > 0) {
+            System.out.println("\n========================================");
+            System.out.println("                  AKCE");
+            System.out.println("========================================");
+            System.out.println(prikazyAkci.vypisPrikazy());
+
+            String vstup = nactiVstup();
+            if (vstup == null || vstup.equals("vratit")) {
+                return;
+            }
+            prikazyAkci.proved(vstup);
+        }
     }
 
     private void prozkoumat() {
