@@ -6,6 +6,7 @@ import mapa.Lokace;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -45,7 +46,7 @@ public class Uloziste {
         json.append("  }\n");
         json.append("}");
 
-        try (FileWriter writer = new FileWriter(kamSeUlozilo.toFile())) {
+        try (FileWriter writer = new FileWriter(kamSeUlozilo.toFile(), StandardCharsets.UTF_8)) {
             writer.write(json.toString());
             System.out.println("Pozice byla uložena do souboru " + kamSeUlozilo + ".");
         } catch (IOException e) {
@@ -115,11 +116,14 @@ public class Uloziste {
             throw new IllegalArgumentException("Chybí klíč: " + klic);
         }
         int start = pozice + klic.length();
-        int end = text.indexOf(",", start);
-        if (end == -1) {
-            end = text.indexOf("\n", start);
+        int end = text.length();
+        for (char oddelovac : new char[]{',', '}', '\n', '\r'}) {
+            int index = text.indexOf(oddelovac, start);
+            if (index != -1 && index < end) {
+                end = index;
+            }
         }
-        return text.substring(start, end).replace("}", "").trim();
+        return text.substring(start, end).trim();
     }
 
     private String najdiText(String text, String klic) {
@@ -128,8 +132,14 @@ public class Uloziste {
             throw new IllegalArgumentException("Chybí klíč: " + klic);
         }
         int start = pozice + klic.length();
-        int prvniUvozovka = text.indexOf("\"", start) + 1;
-        int druhaUvozovka = text.indexOf("\"", prvniUvozovka);
-        return text.substring(prvniUvozovka, druhaUvozovka);
+        int prvniUvozovka = text.indexOf("\"", start);
+        if (prvniUvozovka < 0) {
+            throw new IllegalArgumentException("Neplatná textová hodnota u klíče: " + klic);
+        }
+        int druhaUvozovka = text.indexOf("\"", prvniUvozovka + 1);
+        if (druhaUvozovka < 0) {
+            throw new IllegalArgumentException("Neukončený text u klíče: " + klic);
+        }
+        return text.substring(prvniUvozovka + 1, druhaUvozovka);
     }
 }
