@@ -18,7 +18,10 @@ public abstract class Postava {
 
     public void uberZdravi(int poskozeni)
     {
-        //chyba kdyz poskozeni zaporn pak hodit
+        if(poskozeni < 0)
+        {
+            return;
+        }
         if(zdravi - poskozeni < 0)
         {
             zdravi = 0;
@@ -30,7 +33,10 @@ public abstract class Postava {
     }
     public void priberZdravi(int kolik)
     {
-        //vstup by nemel byt zaporny
+        if(kolik < 0)
+        {
+            return;
+        }
         if(zdravi + kolik > maximalniZdravi)
         {
             zdravi = maximalniZdravi;

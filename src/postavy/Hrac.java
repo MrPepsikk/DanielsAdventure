@@ -29,9 +29,9 @@ public class Hrac extends Postava {
 
     public void pridejPredmet( Predmet vec, int pocet)
     {
-        //pocet kladny overit
 
-        if(pocet < 0 || vec == null)
+
+        if(pocet <= 0 || vec == null)
         {
             return;
         }
@@ -49,7 +49,7 @@ public class Hrac extends Postava {
     }
     public void odeberPredmet(Predmet vec, int pocet)
     {
-        //pocet jen kladny!!!!
+
 
         if(pocet < 0 || vec == null)
         {
