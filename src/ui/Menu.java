@@ -6,7 +6,6 @@ import hra.HerniLogika;
 
 import java.util.Scanner;
 
-/** Hlavní menu řídí spuštění, načtení a opakování jednotlivých her. */
 public class Menu {
     private final Scanner scanner;
 
@@ -52,12 +51,10 @@ public class Menu {
     }
 
     private void nacistHru() {
-        // Načtení nesmí používat objekty z předchozí rozehrané hry.
         HerniLogika hra = Main.vytvorHru(scanner);
         if (hra.nactiHru()) {
             hra.hra(false);
         }
-        // Při chybě načítání se pouze znovu zobrazí hlavní menu.
     }
 
     private void vypisNapovedu() {

@@ -2,7 +2,6 @@ package prikazy;
 
 import java.util.function.IntConsumer;
 
-/** Příkaz v souboji, který přijímá číselnou značku nepřítele. */
 public class PrikazSCilem implements IPrikaz {
     private final String nazev;
     private final String popis;
@@ -35,7 +34,6 @@ public class PrikazSCilem implements IPrikaz {
             System.out.println("Číslo cíle musí být celé číslo.");
             return;
         }
-        // Kontrolu existence cíle a akčních bodů nadále řeší mechaniky.Souboj.
         akce.accept(cil);
     }
 }

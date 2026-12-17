@@ -29,7 +29,6 @@ public class HerniLogika {
     private final Uloziste uloziste = new Uloziste();
     private StavHry stav = StavHry.PROBIHA;
 
-    // Každá nabídka má vlastní sadu povolených příkazů.
     private final SpravcePrikazu hlavniPrikazy = new SpravcePrikazu();
     private final SpravcePrikazu prikazyInventare = new SpravcePrikazu();
     private final SpravcePrikazu prikazyAkci = new SpravcePrikazu();
@@ -67,11 +66,9 @@ public class HerniLogika {
     }
 
     private void pridejNavrat(SpravcePrikazu spravce) {
-        // Podnabídka se po jednom příkazu uzavře, stejně jako v původní hře.
         spravce.zaregistruj(new PrikazBezParametru("vratit", "Vrátí se do hlavní nabídky příkazů.", () -> {}));
     }
 
-    // Jeden Scanner pro celou hru. Konec vstupu se nepočítá jako prohra.
     private String nactiVstup() {
         if (!scanner.hasNextLine()) {
             stav = StavHry.UKONCENA;
@@ -91,7 +88,6 @@ public class HerniLogika {
         hra(true);
     }
 
-    /** Nová hra zobrazí úvod, načtená hra naváže na uloženou pozici. */
     public void hra(boolean novaHra) {
         if (novaHra) {
             System.out.println("""
@@ -192,7 +188,6 @@ public class HerniLogika {
     }
 
     private void prozkoumat() {
-        // Sektory hráče jsou číslované od 1, ArrayList od 0.
         System.out.println(hrac.getAcctualLokace().getSektor(hrac.getActualSector() - 1).sebratPredmety(hrac));
     }
 
@@ -207,7 +202,6 @@ public class HerniLogika {
         uloziste.uloz(hrac, aktualniInventar);
     }
 
-    /** Vrací informaci o úspěchu, aby menu nespustilo hru po chybě načtení. */
     public boolean nactiHru() {
         return uloziste.nacti(hrac, lokace);
     }
@@ -281,7 +275,6 @@ public class HerniLogika {
             }
             System.out.println("\n>>> SETKÁNÍ: " + npc.getJmeno().toUpperCase(Locale.ROOT) + " <<<");
 
-            // Jméno slouží pouze k výpisu. O chování rozhoduje enum.
             switch (npc.getTyp()) {
                 case NEPRATEL, BOSS -> nepratele.add(npc);
                 case ZEBRAK -> zebrani(npc, nepratele);

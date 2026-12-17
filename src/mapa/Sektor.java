@@ -40,7 +40,6 @@ public class Sektor {
    public void getNpcs(ArrayList<NPC> predat)
    {
 
-      //asi pak kontrolovat jestli jsou vubec zivy, pak az predavat? Mrtvoly tam muzou zustat I guess, nemusime mazat podle me.
       for (NPC typek: npcs)
       {
           if(typek.getZdravi() > 0)

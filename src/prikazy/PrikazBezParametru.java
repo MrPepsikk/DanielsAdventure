@@ -1,10 +1,8 @@
 package prikazy;
 
-/** Příkaz, který nepotřebuje žádné argumenty. */
 public class PrikazBezParametru implements IPrikaz {
     private final String nazev;
     private final String popis;
-    // Runnable představuje akci, která nic nepřijímá ani nevrací.
     private final Runnable akce;
 
     public PrikazBezParametru(String nazev, String popis, Runnable akce) {

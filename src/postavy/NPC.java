@@ -26,7 +26,6 @@ public class NPC extends Postava {
         return vzdalenost;
     }
 
-    //logika toho jak se ma hejbnout, pripadne damage hrace
     public void udelejTah(Hrac hrac)
     {
         if(this.getZdravi() > 0)
@@ -46,7 +45,7 @@ public class NPC extends Postava {
             else
             {
                 hrac.uberZdravi(sila);
-                vzdalenost = 20; //jakoze skoci zpatky aby hrac mel cas zautocit, nevim presne jak je ten fight myslenej
+                vzdalenost = 20;
             }
 
         }

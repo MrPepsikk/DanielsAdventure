@@ -5,9 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/** Registruje příkazy, vyhledává je podle názvu a ověřuje počet parametrů. */
 public class SpravcePrikazu {
-    // LinkedHashMap zachovává pořadí registrace při výpisu nápovědy.
     private final Map<String, IPrikaz> prikazy = new LinkedHashMap<>();
 
     public void zaregistruj(IPrikaz prikaz) {
@@ -36,7 +34,6 @@ public class SpravcePrikazu {
             return;
         }
 
-        // správce neřeší, který konkrétní příkaz vykonává.
         prikaz.proved(parametry);
     }
 

@@ -22,7 +22,6 @@ public class Hrac extends Postava {
         this.actualSector = actualSector;
     }
 
-    //integer ne int
     private HashMap<Predmet,Integer> inventar;
     private Lokace acctualLokace;
     private int actualSector;
@@ -89,7 +88,7 @@ public class Hrac extends Postava {
             return "Tvůj inventář je prázdný.";
         }
 
-        // filtr.
+        // filtr
         String vypis = inventar.entrySet().stream().filter(entry -> entry.getValue() > 0).map(entry -> entry.getKey().getNazev() + " × " + entry.getValue() + "\n").collect(Collectors.joining());
 
         if (vypis.isEmpty()) {
@@ -129,7 +128,6 @@ public class Hrac extends Postava {
         }
     }
 
-    //tostejny
     public String vypisStatus()
     {
         return "Zdraví: " + getZdravi() + "/" + getMaximalniZdravi()

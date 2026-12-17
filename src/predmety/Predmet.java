@@ -2,7 +2,6 @@ package predmety;
 
 public enum Predmet
 {
-    //prozatim
     KUKRI("Kukri", true, false, 35, 15, 2),
     VRHACI_NUZ("Vrhací nůž", true, true, 25, 1000, 1),
     TRUBKOVA_BOMBA("Trubková bomba", true, true, 80, 80, 3),

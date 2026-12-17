@@ -17,8 +17,6 @@ public class Souboj {
     }
 
     public boolean jeSoubojUkoncen() {
-        // Souboj končí, pokud hráč zemřel
-        // nebo již neexistuje žádný živý nepřítel.
         return hrac.getZdravi() <= 0
                 || nepratele.stream()
                 .noneMatch(enemy -> enemy.getZdravi() > 0);
@@ -27,7 +25,6 @@ public class Souboj {
     public String uderit(int cil)
     {
 
-        //asi nejak resit mrtvy, jako zdravi nejde do minus ale nema to moc pointu hazet do mrtvych. Pak az predavame stav tak by jsme to meli brat jako kdyby hrac dal spatne jmeno, a v stavu bitvy nevypisovat mrtveho enemaka
         if(actionPoints >= Predmet.KUKRI.getCenaAkce() && cil >= 0 && cil < nepratele.size())
         {
             NPC typek = nepratele.get(cil);
@@ -168,7 +165,7 @@ public class Souboj {
         if (hrac.pocetPredmetu(Predmet.PIVO) > 0) {
 
             vrat = "Vypil jsi pivo. Zdraví před léčením: " + hrac.getZdravi();
-            hrac.priberZdravi(Predmet.PIVO.getSilaUcinku()); // uprav podle sve metody na Hracovi
+            hrac.priberZdravi(Predmet.PIVO.getSilaUcinku());
             vrat += " -> " + hrac.getZdravi() + ".";
             hrac.odeberPredmet(Predmet.PIVO, 1);
         }
@@ -182,7 +179,7 @@ public class Souboj {
         String vrat = "Nemáš žádnou lysohlávku.";
         if (hrac.pocetPredmetu(Predmet.LYSOHLAVKA) > 0) {
             vrat = "Použil jsi lysohlávku. Akční body: " + actionPoints;
-        actionPoints += Predmet.LYSOHLAVKA.getSilaUcinku(); // uprav podle toho, kolik AP ma pridat
+        actionPoints += Predmet.LYSOHLAVKA.getSilaUcinku();
             vrat += " -> " + actionPoints + ".";
         hrac.odeberPredmet(Predmet.LYSOHLAVKA, 1);
     }

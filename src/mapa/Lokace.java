@@ -23,7 +23,6 @@ public class Lokace {
 
     public int getPocetSektoru()
     {
-        //placeholder
         return sektory.size();
     }
 

@@ -54,7 +54,6 @@ public class Uloziste {
         }
     }
 
-    /** Načte základní stav hráče. Při chybě jej ponechá beze změny. */
     public boolean nacti(Hrac hrac, List<Lokace> lokace) {
         try {
             String text = Files.readString(kamSeUlozilo);
@@ -91,7 +90,6 @@ public class Uloziste {
                 }
             }
 
-            // Teprve po ověření všech hodnot změníme hráče.
             int rozdil = zdravi - hrac.getZdravi();
             if (rozdil > 0) {
                 hrac.priberZdravi(rozdil);
